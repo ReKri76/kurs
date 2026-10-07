@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
+    <width>1013</width>
     <height>520</height>
    </rect>
   </property>
@@ -72,14 +72,46 @@
     </layout>
    </item>
    <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QPushButton" name="sorted_array_button">
+       <property name="text">
+        <string>Упорядоченный массив</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="unsorted_array_button">
+       <property name="text">
+        <string>Не упорядоченный массив</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="particaly_sorted_array_button">
+       <property name="text">
+        <string>Частично упорядоченный массив</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="reverse_sorted_array_button">
+       <property name="text">
+        <string>Обратно упорядоченный массив</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
     <layout class="QHBoxLayout" name="horizontalLayoutMethods">
      <property name="spacing">
       <number>0</number>
      </property>
      <item>
-      <widget class="QPushButton" name="btnDivision">
+      <widget class="QPushButton" name="knutt_button">
        <property name="text">
-        <string>Метод деления</string>
+        <string>Алгоритм Вирта</string>
        </property>
        <property name="checkable">
         <bool>true</bool>
@@ -90,9 +122,9 @@
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="btnMidSquare">
+      <widget class="QPushButton" name="wirt_button">
        <property name="text">
-        <string>Метод середины квадрата</string>
+        <string>Алгоритм Кнута</string>
        </property>
        <property name="checkable">
         <bool>true</bool>
@@ -103,9 +135,9 @@
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="btnFolding">
+      <widget class="QPushButton" name="double_button">
        <property name="text">
-        <string>Метод свертывания</string>
+        <string>Деление пополам</string>
        </property>
        <property name="checkable">
         <bool>true</bool>
@@ -114,61 +146,6 @@
         <bool>true</bool>
        </property>
       </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="btnMultiplication">
-       <property name="text">
-        <string>Метод умножения</string>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <property name="autoExclusive">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="btnRadixConversion">
-       <property name="text">
-        <string>Метод преобразования систем счисления</string>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <property name="autoExclusive">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="btnAllMethods">
-       <property name="text">
-        <string>Все методы</string>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <property name="checked">
-        <bool>true</bool>
-       </property>
-       <property name="autoExclusive">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <spacer name="horizontalSpacerMethods">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>40</width>
-         <height>20</height>
-        </size>
-       </property>
-      </spacer>
      </item>
     </layout>
    </item>
