@@ -15,7 +15,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QPlainTextEdit,
+from PySide6.QtWidgets import (QApplication, QGraphicsView, QHBoxLayout, QLabel,
     QPushButton, QSizePolicy, QSpacerItem, QSpinBox,
     QVBoxLayout, QWidget)
 
@@ -113,31 +113,17 @@ class Ui_MainWindow(object):
 
         self.verticalLayoutMain.addLayout(self.horizontalLayoutMethods)
 
-        self.textOutput = QPlainTextEdit(MainWindow)
-        self.textOutput.setObjectName(u"textOutput")
-        self.textOutput.setReadOnly(True)
+        self.graph_view = QGraphicsView(MainWindow)
+        self.graph_view.setObjectName(u"graph_view")
 
-        self.verticalLayoutMain.addWidget(self.textOutput)
-
-        self.textResult = QPlainTextEdit(MainWindow)
-        self.textResult.setObjectName(u"textResult")
-        sizePolicy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.textResult.sizePolicy().hasHeightForWidth())
-        self.textResult.setSizePolicy(sizePolicy)
-        self.textResult.setMinimumSize(QSize(0, 60))
-        self.textResult.setMaximumSize(QSize(16777215, 60))
-        self.textResult.setReadOnly(True)
-
-        self.verticalLayoutMain.addWidget(self.textResult)
+        self.verticalLayoutMain.addWidget(self.graph_view)
 
         self.horizontalLayoutCompare = QHBoxLayout()
         self.horizontalLayoutCompare.setObjectName(u"horizontalLayoutCompare")
-        self.btnCompare = QPushButton(MainWindow)
-        self.btnCompare.setObjectName(u"btnCompare")
+        self.compare_button = QPushButton(MainWindow)
+        self.compare_button.setObjectName(u"compare_button")
 
-        self.horizontalLayoutCompare.addWidget(self.btnCompare)
+        self.horizontalLayoutCompare.addWidget(self.compare_button)
 
         self.horizontalSpacerCompare = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
@@ -153,7 +139,7 @@ class Ui_MainWindow(object):
     # setupUi
 
     def retranslateUi(self, MainWindow):
-        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"\u041c\u0435\u0442\u043e\u0434\u044b \u0445\u0435\u0448\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044f", None))
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"\u0427\u0430\u043c\u043a\u0438\u043d \u0410\u043d\u0442\u043e\u043d; 25\u0412\u041f3;", None))
         self.labelArraySize.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0430\u0437\u043c\u0435\u0440 \u043c\u0430\u0441\u0441\u0438\u0432\u0430:", None))
         self.labelMaxElement.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0430\u0437\u043c\u0435\u0440 \u043c\u0430\u043a\u0441\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u044d\u043b\u0435\u043c\u0435\u043d\u0442\u0430 \u043c\u0430\u0441\u0441\u0438\u0432\u0430:", None))
         self.sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u0423\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u043c\u0430\u0441\u0441\u0438\u0432", None))
@@ -163,6 +149,6 @@ class Ui_MainWindow(object):
         self.knutt_button.setText(QCoreApplication.translate("MainWindow", u"\u0410\u043b\u0433\u043e\u0440\u0438\u0442\u043c \u0412\u0438\u0440\u0442\u0430", None))
         self.wirt_button.setText(QCoreApplication.translate("MainWindow", u"\u0410\u043b\u0433\u043e\u0440\u0438\u0442\u043c \u041a\u043d\u0443\u0442\u0430", None))
         self.double_button.setText(QCoreApplication.translate("MainWindow", u"\u0414\u0435\u043b\u0435\u043d\u0438\u0435 \u043f\u043e\u043f\u043e\u043b\u0430\u043c", None))
-        self.btnCompare.setText(QCoreApplication.translate("MainWindow", u"\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u044c \u0438 \u043f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442", None))
+        self.compare_button.setText(QCoreApplication.translate("MainWindow", u"\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u044c \u0438 \u043f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442", None))
     # retranslateUi
 

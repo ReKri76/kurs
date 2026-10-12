@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Методы хеширования</string>
+   <string>Чамкин Антон; 25ВП3;</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayoutMain">
    <item>
@@ -150,41 +150,12 @@
     </layout>
    </item>
    <item>
-    <widget class="QPlainTextEdit" name="textOutput">
-     <property name="readOnly">
-      <bool>true</bool>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QPlainTextEdit" name="textResult">
-     <property name="sizePolicy">
-      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-       <horstretch>0</horstretch>
-       <verstretch>0</verstretch>
-      </sizepolicy>
-     </property>
-     <property name="minimumSize">
-      <size>
-       <width>0</width>
-       <height>60</height>
-      </size>
-     </property>
-     <property name="maximumSize">
-      <size>
-       <width>16777215</width>
-       <height>60</height>
-      </size>
-     </property>
-     <property name="readOnly">
-      <bool>true</bool>
-     </property>
-    </widget>
+    <widget class="QGraphicsView" name="graph_view"/>
    </item>
    <item>
     <layout class="QHBoxLayout" name="horizontalLayoutCompare">
      <item>
-      <widget class="QPushButton" name="btnCompare">
+      <widget class="QPushButton" name="compare_button">
        <property name="text">
         <string>Сравнить и показать результат</string>
        </property>
