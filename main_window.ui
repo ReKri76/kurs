@@ -19,7 +19,7 @@
      <item>
       <widget class="QLabel" name="labelArraySize">
        <property name="text">
-        <string>Размер массива:</string>
+        <string>Размер списка:</string>
        </property>
       </widget>
      </item>
@@ -52,7 +52,7 @@
      <item>
       <widget class="QLabel" name="labelMaxElement">
        <property name="text">
-        <string>Размер максимального элемента массива:</string>
+        <string>Размер максимального элемента списка:</string>
        </property>
       </widget>
      </item>
@@ -76,28 +76,28 @@
      <item>
       <widget class="QPushButton" name="sorted_array_button">
        <property name="text">
-        <string>Упорядоченный массив</string>
+        <string>Упорядоченный список</string>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="unsorted_array_button">
        <property name="text">
-        <string>Не упорядоченный массив</string>
+        <string>Не упорядоченный список</string>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="particaly_sorted_array_button">
        <property name="text">
-        <string>Частично упорядоченный массив</string>
+        <string>Частично упорядоченный список</string>
        </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="reverse_sorted_array_button">
        <property name="text">
-        <string>Обратно упорядоченный массив</string>
+        <string>Обратно упорядоченный список</string>
        </property>
       </widget>
      </item>
@@ -113,12 +113,6 @@
        <property name="text">
         <string>Алгоритм Вирта</string>
        </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <property name="autoExclusive">
-        <bool>true</bool>
-       </property>
       </widget>
      </item>
      <item>
@@ -126,24 +120,12 @@
        <property name="text">
         <string>Алгоритм Кнута</string>
        </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <property name="autoExclusive">
-        <bool>true</bool>
-       </property>
       </widget>
      </item>
      <item>
       <widget class="QPushButton" name="double_button">
        <property name="text">
         <string>Деление пополам</string>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <property name="autoExclusive">
-        <bool>true</bool>
        </property>
       </widget>
      </item>
