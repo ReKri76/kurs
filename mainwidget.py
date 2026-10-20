@@ -8,5 +8,9 @@ class MainWidget(QWidget):
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
-
-    
+        self.__sorted_array = None
+        self.__reversed_array = None
+        self.__unsorted_array = None
+        self.__partially_sorted_array = None
+        self.__max_value = self.ui.spinMaxElement.value()
+        self.__size = self.ui.spinArraySize.value()
