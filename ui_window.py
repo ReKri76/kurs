@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'main_window.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.12.0
+## Created by: Qt User Interface Compiler version 6.11.2
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -15,9 +15,9 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QApplication, QGraphicsView, QHBoxLayout, QLabel,
-    QPushButton, QSizePolicy, QSpacerItem, QSpinBox,
-    QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QApplication, QButtonGroup, QGraphicsView, QHBoxLayout,
+    QLabel, QPushButton, QSizePolicy, QSpacerItem,
+    QSpinBox, QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -64,22 +64,33 @@ class Ui_MainWindow(object):
         self.horizontalLayout = QHBoxLayout()
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.sorted_array_button = QPushButton(MainWindow)
+        self.selectionGroup = QButtonGroup(MainWindow)
+        self.selectionGroup.setObjectName(u"selectionGroup")
+        self.selectionGroup.setExclusive(True)
+        self.selectionGroup.addButton(self.sorted_array_button)
         self.sorted_array_button.setObjectName(u"sorted_array_button")
+        self.sorted_array_button.setCheckable(True)
 
         self.horizontalLayout.addWidget(self.sorted_array_button)
 
         self.unsorted_array_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.unsorted_array_button)
         self.unsorted_array_button.setObjectName(u"unsorted_array_button")
+        self.unsorted_array_button.setCheckable(True)
 
         self.horizontalLayout.addWidget(self.unsorted_array_button)
 
         self.particaly_sorted_array_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.particaly_sorted_array_button)
         self.particaly_sorted_array_button.setObjectName(u"particaly_sorted_array_button")
+        self.particaly_sorted_array_button.setCheckable(True)
 
         self.horizontalLayout.addWidget(self.particaly_sorted_array_button)
 
         self.reverse_sorted_array_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.reverse_sorted_array_button)
         self.reverse_sorted_array_button.setObjectName(u"reverse_sorted_array_button")
+        self.reverse_sorted_array_button.setCheckable(True)
 
         self.horizontalLayout.addWidget(self.reverse_sorted_array_button)
 
@@ -90,17 +101,23 @@ class Ui_MainWindow(object):
         self.horizontalLayoutMethods.setSpacing(0)
         self.horizontalLayoutMethods.setObjectName(u"horizontalLayoutMethods")
         self.knutt_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.knutt_button)
         self.knutt_button.setObjectName(u"knutt_button")
+        self.knutt_button.setCheckable(True)
 
         self.horizontalLayoutMethods.addWidget(self.knutt_button)
 
         self.wirt_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.wirt_button)
         self.wirt_button.setObjectName(u"wirt_button")
+        self.wirt_button.setCheckable(True)
 
         self.horizontalLayoutMethods.addWidget(self.wirt_button)
 
         self.double_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.double_button)
         self.double_button.setObjectName(u"double_button")
+        self.double_button.setCheckable(True)
 
         self.horizontalLayoutMethods.addWidget(self.double_button)
 

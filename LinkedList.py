@@ -17,6 +17,7 @@ class LinkedList:
         node = Node(value)
         if self.head is None:
             self.head = node
+            self.tail = node
             self.head.next = self.tail
         else:
             self.tail.next = node
@@ -28,7 +29,7 @@ class LinkedList:
         result = [cur.value] * self.size
         for i in range(0, self.size):
             if cur:
-                result[i] = cur
+                result[i] = cur.value
                 cur = cur.next
         return result
 

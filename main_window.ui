@@ -78,6 +78,12 @@
        <property name="text">
         <string>Упорядоченный список</string>
        </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
       </widget>
      </item>
      <item>
@@ -85,6 +91,12 @@
        <property name="text">
         <string>Не упорядоченный список</string>
        </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
       </widget>
      </item>
      <item>
@@ -92,6 +104,12 @@
        <property name="text">
         <string>Частично упорядоченный список</string>
        </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
       </widget>
      </item>
      <item>
@@ -99,6 +117,12 @@
        <property name="text">
         <string>Обратно упорядоченный список</string>
        </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
       </widget>
      </item>
     </layout>
@@ -113,6 +137,12 @@
        <property name="text">
         <string>Алгоритм Вирта</string>
        </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
       </widget>
      </item>
      <item>
@@ -120,6 +150,12 @@
        <property name="text">
         <string>Алгоритм Кнута</string>
        </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
       </widget>
      </item>
      <item>
@@ -127,6 +163,12 @@
        <property name="text">
         <string>Деление пополам</string>
        </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
       </widget>
      </item>
     </layout>
@@ -162,4 +204,11 @@
  </widget>
  <resources/>
  <connections/>
+ <buttongroups>
+  <buttongroup name="selectionGroup">
+   <property name="exclusive">
+    <bool>true</bool>
+   </property>
+  </buttongroup>
+ </buttongroups>
 </ui>

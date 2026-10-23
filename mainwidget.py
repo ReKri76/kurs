@@ -14,3 +14,11 @@ class MainWidget(QWidget):
         self.__partially_sorted_array = None
         self.__max_value = self.ui.spinMaxElement.value()
         self.__size = self.ui.spinArraySize.value()
+        self.ui.compare_button.clicked.connect(self.compare)
+        self.ui.selectionGroup.setExclusive(True)
+        for button in self.ui.selectionGroup.buttons():
+            button.setCheckable(True)
+
+    def compare(self):
+        chosen_button = self.ui.selectionGroup.checkedButton()
+
