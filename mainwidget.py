@@ -54,7 +54,7 @@ class MainWidget(QWidget):
         comparisons = []
         methods = [wirt_sort, knutt_sort, double_sort]
         for method in methods:
-            elapsed = method(array_to_sort)
+            elapsed = method(array_to_sort.copy())
             comparisons.append((f"{self.__names[method]} - {self.__names[button_name]}", elapsed))
 
         scene = QGraphicsScene(self)

@@ -33,6 +33,14 @@ class LinkedList:
                 cur = cur.next
         return result
 
+    def copy(self):
+        res = LinkedList()
+        cur = self.head
+        while cur:
+            res.append(cur.value)
+            cur = cur.next
+        return res
+
     def __len__(self):
         return self.size
 
