@@ -1,5 +1,7 @@
 from PySide6.QtWidgets import QWidget
 from ui_window import Ui_MainWindow
+from PySide6.QtWidgets import QGraphicsScene
+from PySide6.QtGui import QBrush, QColor, QPen
 
 from Utils import *
 
@@ -12,12 +14,21 @@ class MainWidget(QWidget):
         self.__reversed_array = None
         self.__unsorted_array = None
         self.__partially_sorted_array = None
-        self.__max_value = self.ui.spinMaxElement.value()
         self.__size = self.ui.spinArraySize.value()
         self.ui.compare_button.clicked.connect(self.compare)
         self.ui.selectionGroup.setExclusive(True)
         for button in self.ui.selectionGroup.buttons():
             button.setCheckable(True)
+        self.__names = {
+            wirt_sort: "Сортировка Вирта",
+            knutt_sort: "Сортировка Кнута",
+            double_sort: "Двойная сортировка",
+
+            "sorted_array_button": "Отсортированная последовательность",
+            "unsorted_array_button": "Случайная последовательность",
+            "particaly_sorted_array_button": "Частично отсортированная последовательность",
+            "reverse_sorted_array_button": "Обратно отсортированная последовательность",
+        }
 
     def compare(self):
         chosen_button = self.ui.selectionGroup.checkedButton()
@@ -25,66 +36,26 @@ class MainWidget(QWidget):
             return
 
         size = self.ui.spinArraySize.value()
-        max_value = self.ui.spinMaxElement.value()
-        if size != self.__size or max_value != self.__max_value:
+        if size != self.__size:
             self.__sorted_array = None
             self.__reversed_array = None
             self.__unsorted_array = None
             self.__partially_sorted_array = None
             self.__size = size
-            self.__max_value = max_value
-
-        arrays = [
-            ("sorted_array_button", "_MainWidget__sorted_array", create_sorted_array),
-            ("unsorted_array_button", "_MainWidget__unsorted_array", create_unsorted_array),
-            ("particaly_sorted_array_button", "_MainWidget__partially_sorted_array", create_partially_sorted_array),
-            ("reverse_sorted_array_button", "_MainWidget__reversed_array", create_reverse_sorted_array),
-        ]
-        sort_methods = [
-            ("knutt_button", knutt_sort),
-            ("wirt_button", wirt_sort),
-            ("double_button", double_sort),
-        ]
 
         button_name = chosen_button.objectName()
+        arrays = {
+            "sorted_array_button" : self.__sorted_array if self.__sorted_array is not None else create_sorted_array(size),
+            "unsorted_array_button" : self.__unsorted_array if self.__unsorted_array is not None else create_unsorted_array(size),
+            "particaly_sorted_array_button" : self.__partially_sorted_array if self.__partially_sorted_array is not None else create_partially_sorted_array(size),
+            "reverse_sorted_array_button" : self.__reversed_array if self.__reversed_array is not None else create_reverse_sorted_array(size),
+        }
+        array_to_sort = arrays[button_name]
         comparisons = []
-        if button_name in {name for name, _ in sort_methods}:
-            selected_methods = [method for name, method in sort_methods if name == button_name]
-            selected_arrays = arrays
-        else:
-            selected_methods = [method for _, method in sort_methods]
-            selected_arrays = [array for array in arrays if array[0] == button_name]
-            if not selected_arrays:
-                return
-
-        for array_button, attribute, create_array in selected_arrays:
-            array = getattr(self, attribute)
-            if array is None:
-                if array_button == "particaly_sorted_array_button" and size < 4:
-                    array = create_sorted_array(size, max_value)
-                else:
-                    array = create_array(size, max_value)
-                while array.size < size:
-                    array.append(array.tail.value + max_value / size)
-                setattr(self, attribute, array)
-
-            array_label = {
-                "sorted_array_button": "Отсортировнная полседовательность",
-                "unsorted_array_button": "Не отсортированная последовательность",
-                "particaly_sorted_array_button": "Частично отстортированная полседовательность",
-                "reverse_sorted_array_button": "Обратно отсортировнная полседовательность",
-            }[array_button]
-            method_label = {
-                "knutt_sort": "Шаг Кнутта",
-                "wirt_sort": "Шаг Вирта",
-                "double_sort": "Деление пополам",
-            }
-            for method in selected_methods:
-                elapsed = method(LinkedList(array.to_array()))
-                comparisons.append((f"{method_label[method.__name__]} - {array_label}", elapsed))
-
-        from PySide6.QtWidgets import QGraphicsScene
-        from PySide6.QtGui import QBrush, QColor, QPen
+        methods = [wirt_sort, knutt_sort, double_sort]
+        for method in methods:
+            elapsed = method(array_to_sort)
+            comparisons.append((f"{self.__names[method]} - {self.__names[button_name]}", elapsed))
 
         scene = QGraphicsScene(self)
         view = self.ui.graph_view

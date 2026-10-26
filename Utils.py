@@ -4,8 +4,9 @@ import math
 
 from LinkedList import LinkedList
 
+max_value = random.randint(2**10, 2**31-1)
 
-def create_sorted_array(size, max_value) -> LinkedList:
+def create_sorted_array(size) -> LinkedList:
     arr = LinkedList()
     max_step = float(max_value / size)
     arr.append(random.random() * max_step)
@@ -15,13 +16,13 @@ def create_sorted_array(size, max_value) -> LinkedList:
         last = last.next
     return arr
 
-def create_unsorted_array(size, max_value) -> LinkedList:
+def create_unsorted_array(size) -> LinkedList:
     arr = LinkedList()
     for i in range(0, size):
         arr.append(random.random() * max_value)
     return arr
 
-def create_reverse_sorted_array(size, max_value) -> LinkedList:
+def create_reverse_sorted_array(size) -> LinkedList:
     arr = LinkedList()
     max_step = float(max_value / size)
     arr.append(max_value)
@@ -31,7 +32,7 @@ def create_reverse_sorted_array(size, max_value) -> LinkedList:
         last = last.next
     return arr
 
-def create_partially_sorted_array(size, max_value) -> LinkedList:
+def create_partially_sorted_array(size) -> LinkedList:
     #Список будет представлять собой несколько последовательностей, каждая из которых будет отсортирована по возрастанию,
     #но в целом порядок элементов всей последовательности не обязательно будет отсортирован
     # [1,2,5,3,4,8,7,10,13], например
