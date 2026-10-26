@@ -38,14 +38,13 @@ def create_partially_sorted_array(size) -> LinkedList:
     # [1,2,5,3,4,8,7,10,13], например
     arr = LinkedList()
     size_of_part = random.randint(2, size//2)
-    count_of_part = size // size_of_part
-    for i in range(0, count_of_part):
-        max_step = float(max_value / size_of_part)
-        arr.append(random.random() * max_step)
-        last = arr.tail
-        for i in range(1, size_of_part):
-            arr.append(last.value + random.random() * max_step)
-            last = last.next
+    while size > 0:
+        part = create_sorted_array(size_of_part)
+        current = part.head
+        while current is not None:
+            arr.append(current.value)
+            current = current.next
+        size -= size_of_part
     return arr
 
 def knutt_sort(ll: LinkedList) -> float:
