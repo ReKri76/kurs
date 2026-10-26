@@ -2,6 +2,7 @@ from PySide6.QtWidgets import QWidget
 from ui_window import Ui_MainWindow
 from PySide6.QtWidgets import QGraphicsScene
 from PySide6.QtGui import QBrush, QColor, QPen
+from PySide6.QtCore import QEvent, QTimer
 
 from Utils import *
 
@@ -10,6 +11,14 @@ class MainWidget(QWidget):
         super().__init__()
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+        self.__comparisons = None
+        self.__scene = QGraphicsScene(self)
+        self.ui.graph_view.setScene(self.__scene)
+        self.ui.graph_view.viewport().installEventFilter(self)
+        self.__redraw_timer = QTimer(self)
+        self.__redraw_timer.setSingleShot(True)
+        self.__redraw_timer.setInterval(30)
+        self.__redraw_timer.timeout.connect(self._draw_graph)
         self.__sorted_array = None
         self.__reversed_array = None
         self.__unsorted_array = None
@@ -56,8 +65,21 @@ class MainWidget(QWidget):
         for method in methods:
             elapsed = method(array_to_sort.copy())
             comparisons.append((f"{self.__names[method]} - {self.__names[button_name]}", elapsed))
+        self.__comparisons = comparisons
+        self._draw_graph()
 
-        scene = QGraphicsScene(self)
+    def eventFilter(self, watched, event):
+        if watched is self.ui.graph_view.viewport()and event.type() == QEvent.Type.Resize and self.__comparisons is not None:
+            self.__redraw_timer.start()
+        return super().eventFilter(watched, event)
+
+    def _draw_graph(self):
+        if self.__comparisons is None:
+            return
+
+        comparisons = self.__comparisons
+        scene = self.__scene
+        scene.clear()
         view = self.ui.graph_view
         width = max(view.viewport().width(), 1)
         height = max(view.viewport().height(), 1)
@@ -100,7 +122,8 @@ class MainWidget(QWidget):
 
             time_label = scene.addText(f"{elapsed:.3g}")
             time_label.setDefaultTextColor(QColor("#253247"))
-            time_label.setPos(min(plot_left + bar_width + 6, width - right_margin + 4), bar_y + (bar_height - time_label.boundingRect().height()) / 2)
+            time_label.setPos(min(plot_left + bar_width + 6, width - right_margin + 4),
+                              bar_y + (bar_height - time_label.boundingRect().height()) / 2)
 
         view.setScene(scene)
-        view.fitInView(scene.sceneRect())
+
