@@ -52,14 +52,17 @@ class MainWidget(QWidget):
             self.__partially_sorted_array = None
             self.__size = size
 
-        button_name = chosen_button.objectName()
         arrays = {
-            "sorted_array_button" : self.__sorted_array if self.__sorted_array is not None else create_sorted_array(size),
-            "unsorted_array_button" : self.__unsorted_array if self.__unsorted_array is not None else create_unsorted_array(size),
-            "particaly_sorted_array_button" : self.__partially_sorted_array if self.__partially_sorted_array is not None else create_partially_sorted_array(size),
-            "reverse_sorted_array_button" : self.__reversed_array if self.__reversed_array is not None else create_reverse_sorted_array(size),
+            "sorted_array_button" : [self.__sorted_array, create_sorted_array],
+            "unsorted_array_button" : [self.__unsorted_array, create_unsorted_array],
+            "particaly_sorted_array_button" : [self.__partially_sorted_array, create_partially_sorted_array],
+            "reverse_sorted_array_button" : [self.__reversed_array, create_reverse_sorted_array],
         }
-        array_to_sort = arrays[button_name]
+
+        button_name = chosen_button.objectName()
+        if arrays[button_name][0] is None:
+            arrays[button_name][0] = arrays[button_name][1](size)
+        array_to_sort = arrays[button_name][0]
         comparisons = []
         methods = [wirt_sort, knutt_sort, double_sort]
         for method in methods:
