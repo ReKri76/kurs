@@ -13,6 +13,73 @@
   <property name="windowTitle">
    <string>Чамкин Антон; 25ВП3;</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget {
+    background: #ffffff;
+    color: #202124;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+QLabel { color: #3c4043; }
+QSpinBox {
+    background: #f8f9fa;
+    border: 1px solid #bdc1c6;
+    border-radius: 4px;
+    padding: 5px 7px;
+    min-width: 96px;
+}
+QSpinBox:focus { border: 1px solid #1a73e8; }
+QSpinBox::up-button, QSpinBox::down-button {
+    background: #e8eaed;
+    border-left: 1px solid #bdc1c6;
+    width: 20px;
+}
+QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #dadce0; }
+
+QPushButton {
+    background: #f1f3f4;
+    color: #202124;
+    border: 1px solid #bdc1c6;
+    border-radius: 4px;
+    padding: 7px 11px;
+}
+QPushButton:hover { background: #e8eaed; border-color: #9aa0a6; }
+QPushButton:checked {
+    background: #e8f0fe;
+    color: #1967d2;
+    border-color: #8ab4f8;
+    font-weight: 600;
+}
+QPushButton#compare_button {
+    background: #1a73e8;
+    color: #ffffff;
+    border-color: #1a73e8;
+    font-weight: 600;
+    padding: 8px 16px;
+}
+QPushButton#compare_button:hover { background: #1765cc; border-color: #1765cc; }
+QGraphicsView {
+    background: #ffffff;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+}
+QTableWidget {
+    background: #ffffff;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    alternate-background-color: #f8f9fa;
+    color: #202124;
+}
+QHeaderView::section {
+    background: #f8f9fa;
+    color: #5f6368;
+    border: none;
+    border-bottom: 1px solid #dadce0;
+    padding: 6px 8px;
+    font-weight: 600;
+}
+QTableWidget::item { padding: 4px 8px; }</string>
+  </property>
   <layout class="QVBoxLayout" name="verticalLayoutMain">
    <item>
     <layout class="QHBoxLayout" name="horizontalLayoutParams">
@@ -108,7 +175,82 @@
     </layout>
    </item>
    <item>
-    <widget class="QGraphicsView" name="graph_view"/>
+    <widget class="QGraphicsView" name="graph_view">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>230</height>
+      </size>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="resultsLabel">
+     <property name="text">
+      <string>Результаты сравнения</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 14px; font-weight: 600; color: #202124; margin-top: 4px;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="results_table">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>126</height>
+      </size>
+     </property>
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+     <property name="selectionMode">
+      <enum>QAbstractItemView::NoSelection</enum>
+     </property>
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+     <property name="showGrid">
+      <bool>false</bool>
+     </property>
+
+     <property name="columnCount">
+      <number>4</number>
+     </property>
+     <column>
+      <property name="text">
+       <string>Алгоритм сортировки</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Тип последовательности</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Размер списка</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Время (сек.)</string>
+      </property>
+     </column>
+    </widget>
    </item>
    <item>
     <layout class="QHBoxLayout" name="horizontalLayoutCompare">

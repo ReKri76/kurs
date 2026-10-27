@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QHeaderView, QTableWidgetItem, QWidget
 from ui_window import Ui_MainWindow
 from PySide6.QtWidgets import QGraphicsScene
 from PySide6.QtGui import QBrush, QColor, QPen
@@ -15,6 +15,7 @@ class MainWidget(QWidget):
         self.__scene = QGraphicsScene(self)
         self.ui.graph_view.setScene(self.__scene)
         self.ui.graph_view.viewport().installEventFilter(self)
+        self.ui.results_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.Stretch)
         self.__redraw_timer = QTimer(self)
         self.__redraw_timer.setSingleShot(True)
         self.__redraw_timer.setInterval(30)
@@ -67,9 +68,28 @@ class MainWidget(QWidget):
         methods = [wirt_sort, knutt_sort, double_sort]
         for method in methods:
             elapsed = method(array_to_sort.copy())
-            comparisons.append((f"{self.__names[method]} - {self.__names[button_name]}", elapsed))
+            comparisons.append({
+                "algorithm": self.__names[method],
+                "sequence": self.__names[button_name],
+                "size": size,
+                "elapsed": elapsed,
+            })
         self.__comparisons = comparisons
+        self._update_results_table()
         self._draw_graph()
+
+    def _update_results_table(self):
+        table = self.ui.results_table
+        table.setRowCount(len(self.__comparisons))
+        for row, result in enumerate(self.__comparisons):
+            values = (
+                result["algorithm"],
+                result["sequence"],
+                str(result["size"]),
+                f"{result['elapsed']:.6g}",
+            )
+            for column, value in enumerate(values):
+                table.setItem(row, column, QTableWidgetItem(value))
 
     def eventFilter(self, watched, event):
         if watched is self.ui.graph_view.viewport()and event.type() == QEvent.Type.Resize and self.__comparisons is not None:
@@ -100,7 +120,7 @@ class MainWidget(QWidget):
         plot_left = left_margin
         plot_width = max(width - plot_left - right_margin, 1)
         plot_height = max(height - top_margin - bottom_margin, 1)
-        max_time = max((elapsed for _, elapsed in comparisons), default=0)
+        max_time = max((result["elapsed"] for result in comparisons), default=0)
         max_time = max(max_time, 1e-12)
         row_height = plot_height / max(len(comparisons), 1)
         for tick in range(5):
@@ -110,7 +130,9 @@ class MainWidget(QWidget):
             tick_label.setDefaultTextColor(QColor("#64748b"))
             tick_label.setPos(x - tick_label.boundingRect().width() / 2, top_margin + plot_height + 4)
 
-        for index, (label, elapsed) in enumerate(comparisons):
+        for index, result in enumerate(comparisons):
+            label = result["algorithm"]
+            elapsed = result["elapsed"]
             y = top_margin + index * row_height
             category_label = scene.addText(label)
             category_label.setDefaultTextColor(QColor("#334155"))
