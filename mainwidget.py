@@ -20,10 +20,10 @@ class MainWidget(QWidget):
         self.__redraw_timer.setSingleShot(True)
         self.__redraw_timer.setInterval(30)
         self.__redraw_timer.timeout.connect(self._draw_graph)
-        self.__sorted_array = None
-        self.__reversed_array = None
-        self.__unsorted_array = None
-        self.__partially_sorted_array = None
+        self.__sorted_array = Link()
+        self.__reversed_array = Link()
+        self.__unsorted_array = Link()
+        self.__partially_sorted_array = Link()
         self.__size = self.ui.spinArraySize.value()
         self.ui.compare_button.clicked.connect(self.compare)
         self.ui.selectionGroup.setExclusive(True)
@@ -47,10 +47,10 @@ class MainWidget(QWidget):
 
         size = self.ui.spinArraySize.value()
         if size != self.__size:
-            self.__sorted_array = None
-            self.__reversed_array = None
-            self.__unsorted_array = None
-            self.__partially_sorted_array = None
+            self.__sorted_array = Link()
+            self.__reversed_array = Link()
+            self.__unsorted_array = Link()
+            self.__partially_sorted_array = Link()
             self.__size = size
 
         arrays = {
@@ -61,9 +61,9 @@ class MainWidget(QWidget):
         }
 
         button_name = chosen_button.objectName()
-        if arrays[button_name][0] is None:
-            arrays[button_name][0] = arrays[button_name][1](size)
-        array_to_sort = arrays[button_name][0]
+        if arrays[button_name][0].source is None:
+            arrays[button_name][0].source = arrays[button_name][1](size)
+        array_to_sort = arrays[button_name][0].source
         comparisons = []
         methods = [wirt_sort, knutt_sort, double_sort]
         for method in methods:
@@ -152,3 +152,7 @@ class MainWidget(QWidget):
 
         view.setScene(scene)
 
+
+class Link:
+    def __init__(self, source : LinkedList | None = None):
+        self.source = source

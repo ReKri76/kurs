@@ -99,7 +99,7 @@ QTableWidget::item { padding: 4px 8px; }</string>
         <number>2147483647</number>
        </property>
        <property name="value">
-        <number>100000</number>
+        <number>1000</number>
        </property>
       </widget>
      </item>

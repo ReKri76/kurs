@@ -104,7 +104,7 @@ class Ui_MainWindow(object):
         self.spinArraySize.setObjectName(u"spinArraySize")
         self.spinArraySize.setMinimum(1)
         self.spinArraySize.setMaximum(2147483647)
-        self.spinArraySize.setValue(100000)
+        self.spinArraySize.setValue(1000)
 
         self.horizontalLayoutParams.addWidget(self.spinArraySize)
 

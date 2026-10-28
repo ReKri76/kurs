@@ -47,10 +47,8 @@ def create_partially_sorted_array(size) -> LinkedList:
         size -= size_of_part
     return arr
 
-def knutt_sort(ll: LinkedList) -> float:
+def knutt_sort(arr: LinkedList) -> float:
     time_start_sort = time.perf_counter()
-
-    arr = ll.to_array()
 
     n = len(arr)
     h = 1
@@ -72,18 +70,11 @@ def knutt_sort(ll: LinkedList) -> float:
 
         h = (h - 1) // 3
 
-    sorted_ll = LinkedList(arr)
-    ll.head = sorted_ll.head
-    ll.size = sorted_ll.size
-    ll.size = sorted_ll.size
-
     time_end_sort = time.perf_counter()
     return time_end_sort - time_start_sort
 
-def wirt_sort(ll: LinkedList) -> float:
+def wirt_sort(arr: LinkedList) -> float:
     time_start_sort = time.perf_counter()
-
-    arr = ll.to_array()
     n = len(arr)
 
     t = max(1, int(math.log2(n) - 1)) if n > 1 else 0
@@ -103,19 +94,13 @@ def wirt_sort(ll: LinkedList) -> float:
 
             arr[j] = value
 
-    sorted_ll = LinkedList(arr)
-    ll.head = sorted_ll.head
-    ll.size = sorted_ll.size
-    ll.size = sorted_ll.size
-
     time_end_sort = time.perf_counter()
     return time_end_sort - time_start_sort
 
 
-def double_sort(ll: LinkedList) -> float:
+def double_sort(arr: LinkedList) -> float:
     time_start_sort = time.perf_counter()
 
-    arr = ll.to_array()
     n = len(arr)
     h = n // 2
 
@@ -131,11 +116,6 @@ def double_sort(ll: LinkedList) -> float:
             arr[j] = value
 
         h //= 2
-
-    sorted_ll = LinkedList(arr)
-    ll.head = sorted_ll.head
-    ll.size = sorted_ll.size
-    ll.size = sorted_ll.size
 
     time_end_sort = time.perf_counter()
     return time_end_sort - time_start_sort
