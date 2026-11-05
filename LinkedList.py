@@ -3,15 +3,17 @@ class Node:
         self.value = value
         self.next = next
 
+
 class LinkedList:
-    def __init__(self, value = None):
-        self.tail = None
+    def __init__(self, value=None):
         if value is not None:
             self.head = Node(value)
+            self.tail = self.head
             self.size = 1
             self.head.next = self.tail
         else:
             self.head = None
+            self.tail = None
             self.size = 0
 
     def append(self, value):
@@ -22,7 +24,7 @@ class LinkedList:
             self.head.next = self.tail
         else:
             self.tail.next = node
-            self.tail = self.tail.next
+            self.tail = node
         self.size += 1
 
     def remove(self, value):
@@ -58,6 +60,15 @@ class LinkedList:
 
     def __setitem__(self, index, value):
         self.__get_node(index).value = value
+
+    def to_array(self):
+        cur = self.head
+        result = [cur.value] * self.size
+        for i in range(0, self.size):
+            if cur:
+                result[i] = cur.value
+                cur = cur.next
+        return result
 
     def copy(self):
         res = LinkedList()
