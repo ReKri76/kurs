@@ -30,11 +30,14 @@ QSpinBox {
 }
 QSpinBox:focus { border: 1px solid #1a73e8; }
 QSpinBox::up-button, QSpinBox::down-button {
-    background: #e8eaed;
-    border-left: 1px solid #bdc1c6;
+    background: #5f6368;
+    border-left: 1px solid #3c4043;
     width: 20px;
 }
-QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #dadce0; }
+QSpinBox::up-button {
+    border-bottom: 1px solid #ffffff;
+}
+QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #3c4043; }
 
 QPushButton {
     background: #f1f3f4;
@@ -150,37 +153,45 @@ QTableWidget::item {
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="particaly_sorted_array_button">
-       <property name="text">
-        <string>Частично упорядоченный список</string>
-       </property>
-       <property name="checkable">
-        <bool>true</bool>
-       </property>
-       <attribute name="buttonGroup">
-        <string notr="true">selectionGroup</string>
-       </attribute>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="labelPartialPercent">
-       <property name="text">
-        <string>Процент:</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QSpinBox" name="spinPartialPercent">
-       <property name="minimum">
-        <number>0</number>
-       </property>
-       <property name="maximum">
-        <number>100</number>
-       </property>
-       <property name="suffix">
-        <string>%</string>
-       </property>
-      </widget>
+      <layout class="QVBoxLayout" name="verticalLayoutPartialSort">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayoutPartialPercent">
+         <item>
+          <widget class="QLabel" name="labelPartialPercent">
+           <property name="text">
+            <string>Процент:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="spinPartialPercent">
+           <property name="minimum">
+            <number>0</number>
+           </property>
+           <property name="maximum">
+            <number>100</number>
+           </property>
+           <property name="suffix">
+            <string>%</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPushButton" name="particaly_sorted_array_button">
+         <property name="text">
+          <string>Частично упорядоченный список</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <attribute name="buttonGroup">
+          <string notr="true">selectionGroup</string>
+         </attribute>
+        </widget>
+       </item>
+      </layout>
      </item>
      <item>
       <widget class="QPushButton" name="reverse_sorted_array_button">

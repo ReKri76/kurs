@@ -67,6 +67,9 @@ class MainWidget(QWidget):
             self.__unsorted_array = Link()
             self.__partially_sorted_array = Link()
             self.__size = size
+        if self.ui.spinPartialPercent.value() != self.__percent:
+            self.__percent = self.ui.spinPartialPercent.value
+            self.__partially_sorted_array = Link()
 
         arrays = {
             "sorted_array_button" : [self.__sorted_array, create_sorted_array],
@@ -77,7 +80,11 @@ class MainWidget(QWidget):
 
         button_name = chosen_button.objectName()
         if arrays[button_name][0].source is None:
-            arrays[button_name][0].source = arrays[button_name][1](size, self.__percent)
+            fun = arrays[button_name][1]
+            if fun == create_partially_sorted_array:
+                arrays[button_name][0].source = fun(size, self.__percent)
+            else:
+                arrays[button_name][0].source = fun(size)
         array_to_sort = arrays[button_name][0].source
         comparisons = []
         methods = [wirt_sort, knutt_sort, double_sort]
