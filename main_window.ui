@@ -65,20 +65,23 @@ QGraphicsView {
 }
 QTableWidget {
     background: #ffffff;
-    border: 1px solid #dadce0;
-    border-radius: 4px;
-    alternate-background-color: #f8f9fa;
+    border: 1px solid #d0d5dd;
+    border-radius: 3px;
+    alternate-background-color: #fafbfc;
     color: #202124;
 }
 QHeaderView::section {
-    background: #f8f9fa;
-    color: #5f6368;
+    background: #f3f6fa;
+    color: #344054;
     border: none;
-    border-bottom: 1px solid #dadce0;
-    padding: 6px 8px;
+    border-bottom: 1px solid #d0d5dd;
+    padding: 8px 10px;
     font-weight: 600;
 }
-QTableWidget::item { padding: 4px 8px; }</string>
+QTableWidget::item {
+    padding: 6px 10px;
+    border-bottom: 1px solid #eaecf0;
+}</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayoutMain">
    <item>
@@ -160,6 +163,26 @@ QTableWidget::item { padding: 4px 8px; }</string>
       </widget>
      </item>
      <item>
+      <widget class="QLabel" name="labelPartialPercent">
+       <property name="text">
+        <string>Процент:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="spinPartialPercent">
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>100</number>
+       </property>
+       <property name="suffix">
+        <string>%</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QPushButton" name="reverse_sorted_array_button">
        <property name="text">
         <string>Обратно упорядоченный список</string>
@@ -211,7 +234,7 @@ QTableWidget::item { padding: 4px 8px; }</string>
      <property name="maximumSize">
       <size>
        <width>16777215</width>
-       <height>126</height>
+       <height>158</height>
       </size>
      </property>
      <property name="editTriggers">

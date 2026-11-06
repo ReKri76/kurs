@@ -77,20 +77,23 @@ class Ui_MainWindow(object):
 "}\n"
 "QTableWidget {\n"
 "    background: #ffffff;\n"
-"    border: 1px solid #dadce0;\n"
-"    border-radius: 4px;\n"
-"    alternate-background-color: #f8f9fa;\n"
+"    border: 1px solid #d0d5dd;\n"
+"    border-radius: 3px;\n"
+"    alternate-background-color: #fafbfc;\n"
 "    color: #202124;\n"
 "}\n"
 "QHeaderView::section {\n"
-"    background: #f8f9fa;\n"
-"    color: #5f6368;\n"
+"    background: #f3f6fa;\n"
+"    color: #344054;\n"
 "    border: none;\n"
-"    border-bottom: 1px solid #dadce0;\n"
-"    padding: 6px 8px;\n"
+"    border-bottom: 1px solid #d0d5dd;\n"
+"    padding: 8px 10px;\n"
 "    font-weight: 600;\n"
 "}\n"
-"QTableWidget::item { padding: 4px 8px; }")
+"QTableWidget::item {\n"
+"    padding: 6px 10px;\n"
+"    border-bottom: 1px solid #eaecf0;\n"
+"}")
         self.verticalLayoutMain = QVBoxLayout(MainWindow)
         self.verticalLayoutMain.setObjectName(u"verticalLayoutMain")
         self.horizontalLayoutParams = QHBoxLayout()
@@ -141,6 +144,18 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout.addWidget(self.particaly_sorted_array_button)
 
+        self.labelPartialPercent = QLabel(MainWindow)
+        self.labelPartialPercent.setObjectName(u"labelPartialPercent")
+
+        self.horizontalLayout.addWidget(self.labelPartialPercent)
+
+        self.spinPartialPercent = QSpinBox(MainWindow)
+        self.spinPartialPercent.setObjectName(u"spinPartialPercent")
+        self.spinPartialPercent.setMinimum(0)
+        self.spinPartialPercent.setMaximum(100)
+
+        self.horizontalLayout.addWidget(self.spinPartialPercent)
+
         self.reverse_sorted_array_button = QPushButton(MainWindow)
         self.selectionGroup.addButton(self.reverse_sorted_array_button)
         self.reverse_sorted_array_button.setObjectName(u"reverse_sorted_array_button")
@@ -181,7 +196,7 @@ class Ui_MainWindow(object):
         sizePolicy.setHeightForWidth(self.results_table.sizePolicy().hasHeightForWidth())
         self.results_table.setSizePolicy(sizePolicy)
         self.results_table.setMinimumSize(QSize(0, 0))
-        self.results_table.setMaximumSize(QSize(16777215, 126))
+        self.results_table.setMaximumSize(QSize(16777215, 158))
         self.results_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.results_table.setSelectionMode(QAbstractItemView.NoSelection)
         self.results_table.setAlternatingRowColors(True)
@@ -216,6 +231,8 @@ class Ui_MainWindow(object):
         self.sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u0423\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0441\u043f\u0438\u0441\u043e\u043a", None))
         self.unsorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0435 \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0441\u043f\u0438\u0441\u043e\u043a", None))
         self.particaly_sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u0427\u0430\u0441\u0442\u0438\u0447\u043d\u043e \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0441\u043f\u0438\u0441\u043e\u043a", None))
+        self.labelPartialPercent.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u043e\u0446\u0435\u043d\u0442:", None))
+        self.spinPartialPercent.setSuffix(QCoreApplication.translate("MainWindow", u"%", None))
         self.reverse_sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u041e\u0431\u0440\u0430\u0442\u043d\u043e \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0441\u043f\u0438\u0441\u043e\u043a", None))
         self.resultsLabel.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f", None))
         ___qtablewidgetitem = self.results_table.horizontalHeaderItem(0)

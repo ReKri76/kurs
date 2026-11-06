@@ -25,7 +25,13 @@ class MainWidget(QWidget):
         self.__unsorted_array = Link()
         self.__partially_sorted_array = Link()
         self.__size = self.ui.spinArraySize.value()
+        self.__percent = 50
+        self.ui.spinPartialPercent.setValue(self.__percent)
+        self.ui.labelPartialPercent.hide()
+        self.ui.spinPartialPercent.hide()
         self.ui.compare_button.clicked.connect(self.compare)
+        self.ui.selectionGroup.buttonClicked.connect(self._update_partial_percent_visibility)
+        self.ui.spinPartialPercent.valueChanged.connect(self._set_percent)
         self.ui.selectionGroup.setExclusive(True)
         self.__percent = 50
         for button in self.ui.selectionGroup.buttons():
@@ -40,6 +46,14 @@ class MainWidget(QWidget):
             "particaly_sorted_array_button": "Частично отсортированная последовательность",
             "reverse_sorted_array_button": "Обратно отсортированная последовательность",
         }
+
+    def _set_percent(self, percent):
+        self.__percent = percent
+
+    def _update_partial_percent_visibility(self, button):
+        is_partially_sorted = button is self.ui.particaly_sorted_array_button
+        self.ui.labelPartialPercent.setVisible(is_partially_sorted)
+        self.ui.spinPartialPercent.setVisible(is_partially_sorted)
 
     def compare(self):
         chosen_button = self.ui.selectionGroup.checkedButton()
