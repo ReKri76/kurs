@@ -27,6 +27,7 @@ class MainWidget(QWidget):
         self.__size = self.ui.spinArraySize.value()
         self.ui.compare_button.clicked.connect(self.compare)
         self.ui.selectionGroup.setExclusive(True)
+        self.__percent = 50
         for button in self.ui.selectionGroup.buttons():
             button.setCheckable(True)
         self.__names = {
@@ -62,7 +63,7 @@ class MainWidget(QWidget):
 
         button_name = chosen_button.objectName()
         if arrays[button_name][0].source is None:
-            arrays[button_name][0].source = arrays[button_name][1](size)
+            arrays[button_name][0].source = arrays[button_name][1](size, self.__percent)
         array_to_sort = arrays[button_name][0].source
         comparisons = []
         methods = [wirt_sort, knutt_sort, double_sort]

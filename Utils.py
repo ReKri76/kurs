@@ -32,19 +32,12 @@ def create_reverse_sorted_array(size) -> LinkedList:
         last = last.next
     return arr
 
-def create_partially_sorted_array(size) -> LinkedList:
-    #Список будет представлять собой несколько последовательностей, каждая из которых будет отсортирована по возрастанию,
-    #но в целом порядок элементов всей последовательности не обязательно будет отсортирован
-    # [1,2,5,3,4,8,7,10,13], например
-    arr = LinkedList()
-    size_of_part = random.randint(2, size//2)
-    while size > 0:
-        part = create_sorted_array(size_of_part)
-        current = part.head
-        while current is not None:
-            arr.append(current.value)
-            current = current.next
-        size -= size_of_part
+def create_partially_sorted_array(size, percent) -> LinkedList:
+    size_of_sorted_part = int(size * percent/100)
+    size_of_unsorted_part = size - size_of_sorted_part
+    arr = create_sorted_array(size_of_sorted_part)
+    for i in range(size_of_unsorted_part):
+        arr.append(random.random() * max_value)
     return arr
 
 def knutt_sort(arr: LinkedList) -> float:
