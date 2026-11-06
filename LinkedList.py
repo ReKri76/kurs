@@ -27,14 +27,14 @@ class LinkedList:
             self.tail = node
         self.size += 1
 
-    def remove(self, value):
-        if value > self.size or value < 0:
+    def remove(self, index):
+        if index > self.size or index < 0:
             raise IndexError("LinkedList index out of range")
         self.size-=1
-        if value == 0:
+        if index == 0:
             self.head = self.head.next
         else:
-            prev = self.__get_node(value-1)
+            prev = self.__get_node(index - 1)
             cur = prev.next
             next = cur.next
             prev.next = next
