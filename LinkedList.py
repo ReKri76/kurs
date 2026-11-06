@@ -61,15 +61,6 @@ class LinkedList:
     def __setitem__(self, index, value):
         self.__get_node(index).value = value
 
-    def to_array(self):
-        cur = self.head
-        result = [cur.value] * self.size
-        for i in range(0, self.size):
-            if cur:
-                result[i] = cur.value
-                cur = cur.next
-        return result
-
     def copy(self):
         res = LinkedList()
         cur = self.head
