@@ -21,7 +21,6 @@ class LinkedList:
         if self.head is None:
             self.head = node
             self.tail = node
-            self.head.next = self.tail
         else:
             self.tail.next = node
             self.tail = node
