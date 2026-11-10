@@ -15,11 +15,10 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QFont, QFontDatabase, QGradient, QIcon,
     QImage, QKeySequence, QLinearGradient, QPainter,
     QPalette, QPixmap, QRadialGradient, QTransform)
-from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QFrame,
-    QGraphicsView, QGroupBox, QHBoxLayout, QHeaderView,
-    QLabel, QPushButton, QRadioButton, QSizePolicy,
-    QSpacerItem, QSpinBox, QTableWidget, QTableWidgetItem,
-    QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, QGraphicsView,
+    QHBoxLayout, QHeaderView, QLabel, QPushButton,
+    QSizePolicy, QSpacerItem, QSpinBox, QTableWidget,
+    QTableWidgetItem, QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -27,227 +26,174 @@ class Ui_MainWindow(object):
             MainWindow.setObjectName(u"MainWindow")
         MainWindow.resize(1013, 520)
         MainWindow.setStyleSheet(u"QWidget {\n"
-"    font-family: \"Segoe UI\", Arial, sans-serif;\n"
-"    font-size: 12px;\n"
-"    color: #000000;\n"
+"    background: #ffffff;\n"
+"    color: #202124;\n"
+"    font-family: Arial, sans-serif;\n"
+"    font-size: 13px;\n"
 "}\n"
-"QWidget#leftPanel { background: #f0f0f0; }\n"
-"QWidget#rightPanel { background: #ffffff; }\n"
-"QGroupBox {\n"
-"    border: 1px solid #c8c8c8;\n"
-"    margin-top: 8px;\n"
+"QLabel { color: #3c4043; }\n"
+"QSpinBox {\n"
+"    background: #f8f9fa;\n"
+"    border: 1px solid #bdc1c6;\n"
+"    border-radius: 4px;\n"
+"    padding: 5px 7px;\n"
+"    min-width: 96px;\n"
 "}\n"
-"QGroupBox::title {\n"
-"    subcontrol-origin: margin;\n"
-"    left: 6px;\n"
-"    padding: 0 3px;\n"
+"QSpinBox:focus { border: 1px solid #1a73e8; }\n"
+"QSpinBox::up-button, QSpinBox::down-button {\n"
+"    background: #5f6368;\n"
+"    border-left: 1px solid #3c4043;\n"
+"    width: 20px;\n"
+"}\n"
+"QSpinBox::up-button {\n"
+"    border-bottom: 1px solid #ffffff;\n"
+"}\n"
+"QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #3c4043; }\n"
+"\n"
+"QPushButton {\n"
+"    background: #f1f3f4;\n"
+"    color: #202124;\n"
+"    border: 1px solid #bdc1c6;\n"
+"    border-radius: 4px;\n"
+"    padding: 7px 11px;\n"
+"}\n"
+"QPushButton:hover { background: #e8eaed; border-color: #9aa0a6; }\n"
+"QPushButton:checked {\n"
+"    background: #e8f0fe;\n"
+"    color: #1967d2;\n"
+"    border-color: "
+                        "#8ab4f8;\n"
+"    font-weight: 600;\n"
 "}\n"
 "QPushButton#compare_button {\n"
-"    background: #8a1fd6;\n"
+"    background: #1a73e8;\n"
 "    color: #ffffff;\n"
-"    border: none;\n"
+"    border-color: #1a73e8;\n"
 "    font-weight: 600;\n"
-"    padding: 12px 8px;\n"
+"    padding: 8px 16px;\n"
 "}\n"
-"QPushButton#compare_button:hover { background: #7516b8; }\n"
-"QPushButton#exit_button {\n"
-"    background: #f0f0f0;\n"
-"    border: 1px solid #adadad;\n"
-"    padding: 12px 8px;\n"
-"}\n"
-"QPushButton#exit_button:hover { background: #e3e3e3; }\n"
+"QPushButton#compare_button:hover { background: #1765cc; border-color: #1765cc; }\n"
 "QGraphicsView {\n"
 "    background: #ffffff;\n"
-"    border: none;\n"
+"    border: 1px solid #dadce0;\n"
+"    border-radius: 4px;\n"
 "}\n"
 "QTableWidget {\n"
 "    background: #ffffff;\n"
-"    gridline-color: #d0d0d0;\n"
-"    border: 1px solid #d0d0d0;\n"
+"    border: 1px solid #d0d5dd;\n"
+"    border-radius: 3px;\n"
+"    alternate-background-color: #fafbfc;\n"
+"    color: #202124;\n"
 "}\n"
-"QHea"
-                        "derView::section {\n"
-"    background: #ffffff;\n"
-"    border: 1px solid #d0d0d0;\n"
-"    padding: 3px 4px;\n"
+"QHeaderView::section {\n"
+"    background: #f3f6fa;\n"
+"    color: #344054;\n"
+"    border: none;\n"
+"    border-bottom: 1px solid #d0d5dd;\n"
+"    padding: 8px 10px;\n"
+"    font-weight: 600;\n"
+"}\n"
+"QTableWidget::item {\n"
+"    padding: 6px 10px;\n"
+"    border-bottom: 1px solid #eaecf0;\n"
 "}")
-        self.horizontalLayoutMain = QHBoxLayout(MainWindow)
-        self.horizontalLayoutMain.setSpacing(0)
-        self.horizontalLayoutMain.setObjectName(u"horizontalLayoutMain")
-        self.horizontalLayoutMain.setContentsMargins(0, 0, 0, 0)
-        self.leftPanel = QWidget(MainWindow)
-        self.leftPanel.setObjectName(u"leftPanel")
-        self.leftPanel.setMinimumSize(QSize(240, 0))
-        self.leftPanel.setMaximumSize(QSize(240, 16777215))
-        self.verticalLayoutLeft = QVBoxLayout(self.leftPanel)
-        self.verticalLayoutLeft.setSpacing(6)
-        self.verticalLayoutLeft.setObjectName(u"verticalLayoutLeft")
-        self.verticalLayoutLeft.setContentsMargins(0, 0, 0, 0)
-        self.titleControlLabel = QLabel(self.leftPanel)
-        self.titleControlLabel.setObjectName(u"titleControlLabel")
-        self.titleControlLabel.setAlignment(Qt.AlignCenter)
-        self.titleControlLabel.setStyleSheet(u"font-size: 16px; font-weight: 600; padding: 4px 0 10px 0;")
-
-        self.verticalLayoutLeft.addWidget(self.titleControlLabel)
-
-        self.labelArraySize = QLabel(self.leftPanel)
+        self.verticalLayoutMain = QVBoxLayout(MainWindow)
+        self.verticalLayoutMain.setObjectName(u"verticalLayoutMain")
+        self.horizontalLayoutParams = QHBoxLayout()
+        self.horizontalLayoutParams.setObjectName(u"horizontalLayoutParams")
+        self.labelArraySize = QLabel(MainWindow)
         self.labelArraySize.setObjectName(u"labelArraySize")
-        self.labelArraySize.setStyleSheet(u"font-weight: 600;")
 
-        self.verticalLayoutLeft.addWidget(self.labelArraySize)
+        self.horizontalLayoutParams.addWidget(self.labelArraySize)
 
-        self.horizontalLayoutArraySize = QHBoxLayout()
-        self.horizontalLayoutArraySize.setObjectName(u"horizontalLayoutArraySize")
-        self.spinArraySize = QSpinBox(self.leftPanel)
+        self.spinArraySize = QSpinBox(MainWindow)
         self.spinArraySize.setObjectName(u"spinArraySize")
-        self.spinArraySize.setMinimumSize(QSize(90, 0))
         self.spinArraySize.setMinimum(1)
         self.spinArraySize.setMaximum(2147483647)
-        self.spinArraySize.setValue(10000)
+        self.spinArraySize.setValue(1000)
 
-        self.horizontalLayoutArraySize.addWidget(self.spinArraySize)
+        self.horizontalLayoutParams.addWidget(self.spinArraySize)
 
-        self.horizontalSpacerArraySize = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        self.horizontalSpacerParams = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.horizontalLayoutArraySize.addItem(self.horizontalSpacerArraySize)
+        self.horizontalLayoutParams.addItem(self.horizontalSpacerParams)
 
 
-        self.verticalLayoutLeft.addLayout(self.horizontalLayoutArraySize)
+        self.verticalLayoutMain.addLayout(self.horizontalLayoutParams)
 
-        self.verticalSpacer1 = QSpacerItem(20, 8, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
-
-        self.verticalLayoutLeft.addItem(self.verticalSpacer1)
-
-        self.labelArrayType = QLabel(self.leftPanel)
-        self.labelArrayType.setObjectName(u"labelArrayType")
-        self.labelArrayType.setStyleSheet(u"font-weight: 600;")
-
-        self.verticalLayoutLeft.addWidget(self.labelArrayType)
-
-        self.unsorted_array_button = QRadioButton(self.leftPanel)
+        self.horizontalLayout = QHBoxLayout()
+        self.horizontalLayout.setObjectName(u"horizontalLayout")
+        self.sorted_array_button = QPushButton(MainWindow)
         self.selectionGroup = QButtonGroup(MainWindow)
         self.selectionGroup.setObjectName(u"selectionGroup")
         self.selectionGroup.setExclusive(True)
-        self.selectionGroup.addButton(self.unsorted_array_button)
-        self.unsorted_array_button.setObjectName(u"unsorted_array_button")
-        self.unsorted_array_button.setChecked(True)
-
-        self.verticalLayoutLeft.addWidget(self.unsorted_array_button)
-
-        self.sorted_array_button = QRadioButton(self.leftPanel)
         self.selectionGroup.addButton(self.sorted_array_button)
         self.sorted_array_button.setObjectName(u"sorted_array_button")
+        self.sorted_array_button.setCheckable(True)
 
-        self.verticalLayoutLeft.addWidget(self.sorted_array_button)
+        self.horizontalLayout.addWidget(self.sorted_array_button)
 
-        self.reverse_sorted_array_button = QRadioButton(self.leftPanel)
-        self.selectionGroup.addButton(self.reverse_sorted_array_button)
-        self.reverse_sorted_array_button.setObjectName(u"reverse_sorted_array_button")
+        self.unsorted_array_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.unsorted_array_button)
+        self.unsorted_array_button.setObjectName(u"unsorted_array_button")
+        self.unsorted_array_button.setCheckable(True)
 
-        self.verticalLayoutLeft.addWidget(self.reverse_sorted_array_button)
+        self.horizontalLayout.addWidget(self.unsorted_array_button)
 
-        self.particaly_sorted_array_button = QRadioButton(self.leftPanel)
-        self.selectionGroup.addButton(self.particaly_sorted_array_button)
-        self.particaly_sorted_array_button.setObjectName(u"particaly_sorted_array_button")
-
-        self.verticalLayoutLeft.addWidget(self.particaly_sorted_array_button)
-
-        self.verticalSpacer2 = QSpacerItem(20, 8, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
-
-        self.verticalLayoutLeft.addItem(self.verticalSpacer2)
-
-        self.labelPartialPercent = QLabel(self.leftPanel)
+        self.verticalLayoutPartialSort = QVBoxLayout()
+        self.verticalLayoutPartialSort.setObjectName(u"verticalLayoutPartialSort")
+        self.horizontalLayoutPartialPercent = QHBoxLayout()
+        self.horizontalLayoutPartialPercent.setObjectName(u"horizontalLayoutPartialPercent")
+        self.labelPartialPercent = QLabel(MainWindow)
         self.labelPartialPercent.setObjectName(u"labelPartialPercent")
-        self.labelPartialPercent.setStyleSheet(u"font-weight: 600;")
 
-        self.verticalLayoutLeft.addWidget(self.labelPartialPercent)
+        self.horizontalLayoutPartialPercent.addWidget(self.labelPartialPercent)
 
-        self.horizontalLayoutPercent = QHBoxLayout()
-        self.horizontalLayoutPercent.setObjectName(u"horizontalLayoutPercent")
-        self.spinPartialPercent = QSpinBox(self.leftPanel)
+        self.spinPartialPercent = QSpinBox(MainWindow)
         self.spinPartialPercent.setObjectName(u"spinPartialPercent")
-        self.spinPartialPercent.setMinimumSize(QSize(50, 0))
         self.spinPartialPercent.setMinimum(0)
         self.spinPartialPercent.setMaximum(100)
-        self.spinPartialPercent.setValue(0)
 
-        self.horizontalLayoutPercent.addWidget(self.spinPartialPercent)
-
-        self.horizontalSpacerPercent = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-
-        self.horizontalLayoutPercent.addItem(self.horizontalSpacerPercent)
+        self.horizontalLayoutPartialPercent.addWidget(self.spinPartialPercent)
 
 
-        self.verticalLayoutLeft.addLayout(self.horizontalLayoutPercent)
+        self.verticalLayoutPartialSort.addLayout(self.horizontalLayoutPartialPercent)
 
-        self.errorsGroupBox = QGroupBox(self.leftPanel)
-        self.errorsGroupBox.setObjectName(u"errorsGroupBox")
-        sizePolicy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.errorsGroupBox.sizePolicy().hasHeightForWidth())
-        self.errorsGroupBox.setSizePolicy(sizePolicy)
-        self.verticalLayoutErrors = QVBoxLayout(self.errorsGroupBox)
-        self.verticalLayoutErrors.setObjectName(u"verticalLayoutErrors")
-        self.errors_label = QLabel(self.errorsGroupBox)
-        self.errors_label.setObjectName(u"errors_label")
-        self.errors_label.setAlignment(Qt.AlignLeading|Qt.AlignLeft|Qt.AlignTop)
-        self.errors_label.setWordWrap(True)
-        self.errors_label.setStyleSheet(u"color: #c62828;")
+        self.particaly_sorted_array_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.particaly_sorted_array_button)
+        self.particaly_sorted_array_button.setObjectName(u"particaly_sorted_array_button")
+        self.particaly_sorted_array_button.setCheckable(True)
 
-        self.verticalLayoutErrors.addWidget(self.errors_label)
+        self.verticalLayoutPartialSort.addWidget(self.particaly_sorted_array_button)
 
 
-        self.verticalLayoutLeft.addWidget(self.errorsGroupBox)
+        self.horizontalLayout.addLayout(self.verticalLayoutPartialSort)
 
-        self.horizontalLayoutButtons = QHBoxLayout()
-        self.horizontalLayoutButtons.setObjectName(u"horizontalLayoutButtons")
-        self.compare_button = QPushButton(self.leftPanel)
-        self.compare_button.setObjectName(u"compare_button")
+        self.reverse_sorted_array_button = QPushButton(MainWindow)
+        self.selectionGroup.addButton(self.reverse_sorted_array_button)
+        self.reverse_sorted_array_button.setObjectName(u"reverse_sorted_array_button")
+        self.reverse_sorted_array_button.setCheckable(True)
 
-        self.horizontalLayoutButtons.addWidget(self.compare_button)
-
-        self.exit_button = QPushButton(self.leftPanel)
-        self.exit_button.setObjectName(u"exit_button")
-
-        self.horizontalLayoutButtons.addWidget(self.exit_button)
+        self.horizontalLayout.addWidget(self.reverse_sorted_array_button)
 
 
-        self.verticalLayoutLeft.addLayout(self.horizontalLayoutButtons)
+        self.verticalLayoutMain.addLayout(self.horizontalLayout)
 
-
-        self.horizontalLayoutMain.addWidget(self.leftPanel)
-
-        self.verticalSeparator = QFrame(MainWindow)
-        self.verticalSeparator.setObjectName(u"verticalSeparator")
-        self.verticalSeparator.setFrameShape(QFrame.VLine)
-        self.verticalSeparator.setFrameShadow(QFrame.Plain)
-        self.verticalSeparator.setStyleSheet(u"color: #c8c8c8;")
-
-        self.horizontalLayoutMain.addWidget(self.verticalSeparator)
-
-        self.rightPanel = QWidget(MainWindow)
-        self.rightPanel.setObjectName(u"rightPanel")
-        self.verticalLayoutRight = QVBoxLayout(self.rightPanel)
-        self.verticalLayoutRight.setSpacing(6)
-        self.verticalLayoutRight.setObjectName(u"verticalLayoutRight")
-        self.verticalLayoutRight.setContentsMargins(0, 0, 0, 0)
-        self.resultsLabel = QLabel(self.rightPanel)
-        self.resultsLabel.setObjectName(u"resultsLabel")
-        self.resultsLabel.setAlignment(Qt.AlignCenter)
-        self.resultsLabel.setStyleSheet(u"font-size: 16px; font-weight: 600; padding: 4px 0 4px 0;")
-
-        self.verticalLayoutRight.addWidget(self.resultsLabel)
-
-        self.graph_view = QGraphicsView(self.rightPanel)
+        self.graph_view = QGraphicsView(MainWindow)
         self.graph_view.setObjectName(u"graph_view")
         self.graph_view.setMinimumSize(QSize(0, 230))
 
-        self.verticalLayoutRight.addWidget(self.graph_view)
+        self.verticalLayoutMain.addWidget(self.graph_view)
 
-        self.results_table = QTableWidget(self.rightPanel)
-        if (self.results_table.columnCount() < 11):
-            self.results_table.setColumnCount(11)
+        self.resultsLabel = QLabel(MainWindow)
+        self.resultsLabel.setObjectName(u"resultsLabel")
+        self.resultsLabel.setStyleSheet(u"font-size: 14px; font-weight: 600; color: #202124; margin-top: 4px;")
+
+        self.verticalLayoutMain.addWidget(self.resultsLabel)
+
+        self.results_table = QTableWidget(MainWindow)
+        if (self.results_table.columnCount() < 4):
+            self.results_table.setColumnCount(4)
         __qtablewidgetitem = QTableWidgetItem()
         self.results_table.setHorizontalHeaderItem(0, __qtablewidgetitem)
         __qtablewidgetitem1 = QTableWidgetItem()
@@ -256,46 +202,35 @@ class Ui_MainWindow(object):
         self.results_table.setHorizontalHeaderItem(2, __qtablewidgetitem2)
         __qtablewidgetitem3 = QTableWidgetItem()
         self.results_table.setHorizontalHeaderItem(3, __qtablewidgetitem3)
-        __qtablewidgetitem4 = QTableWidgetItem()
-        self.results_table.setHorizontalHeaderItem(4, __qtablewidgetitem4)
-        __qtablewidgetitem5 = QTableWidgetItem()
-        self.results_table.setHorizontalHeaderItem(5, __qtablewidgetitem5)
-        __qtablewidgetitem6 = QTableWidgetItem()
-        self.results_table.setHorizontalHeaderItem(6, __qtablewidgetitem6)
-        __qtablewidgetitem7 = QTableWidgetItem()
-        self.results_table.setHorizontalHeaderItem(7, __qtablewidgetitem7)
-        __qtablewidgetitem8 = QTableWidgetItem()
-        self.results_table.setHorizontalHeaderItem(8, __qtablewidgetitem8)
-        __qtablewidgetitem9 = QTableWidgetItem()
-        self.results_table.setHorizontalHeaderItem(9, __qtablewidgetitem9)
-        __qtablewidgetitem10 = QTableWidgetItem()
-        self.results_table.setHorizontalHeaderItem(10, __qtablewidgetitem10)
-        if (self.results_table.rowCount() < 3):
-            self.results_table.setRowCount(3)
-        __qtablewidgetitem11 = QTableWidgetItem()
-        self.results_table.setItem(0, 0, __qtablewidgetitem11)
-        __qtablewidgetitem12 = QTableWidgetItem()
-        self.results_table.setItem(1, 0, __qtablewidgetitem12)
-        __qtablewidgetitem13 = QTableWidgetItem()
-        self.results_table.setItem(2, 0, __qtablewidgetitem13)
         self.results_table.setObjectName(u"results_table")
-        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        sizePolicy1.setHorizontalStretch(0)
-        sizePolicy1.setVerticalStretch(0)
-        sizePolicy1.setHeightForWidth(self.results_table.sizePolicy().hasHeightForWidth())
-        self.results_table.setSizePolicy(sizePolicy1)
-        self.results_table.setMaximumSize(QSize(16777215, 118))
+        sizePolicy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(self.results_table.sizePolicy().hasHeightForWidth())
+        self.results_table.setSizePolicy(sizePolicy)
+        self.results_table.setMinimumSize(QSize(0, 0))
+        self.results_table.setMaximumSize(QSize(16777215, 158))
         self.results_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
-        self.results_table.setSelectionMode(QAbstractItemView.SingleSelection)
-        self.results_table.setShowGrid(True)
-        self.results_table.horizontalHeader().setDefaultSectionSize(60)
-        self.results_table.horizontalHeader().setStretchLastSection(False)
-        self.results_table.verticalHeader().setVisible(False)
+        self.results_table.setSelectionMode(QAbstractItemView.NoSelection)
+        self.results_table.setAlternatingRowColors(True)
+        self.results_table.setShowGrid(False)
+        self.results_table.setColumnCount(4)
 
-        self.verticalLayoutRight.addWidget(self.results_table)
+        self.verticalLayoutMain.addWidget(self.results_table)
+
+        self.horizontalLayoutCompare = QHBoxLayout()
+        self.horizontalLayoutCompare.setObjectName(u"horizontalLayoutCompare")
+        self.compare_button = QPushButton(MainWindow)
+        self.compare_button.setObjectName(u"compare_button")
+
+        self.horizontalLayoutCompare.addWidget(self.compare_button)
+
+        self.horizontalSpacerCompare = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.horizontalLayoutCompare.addItem(self.horizontalSpacerCompare)
 
 
-        self.horizontalLayoutMain.addWidget(self.rightPanel)
+        self.verticalLayoutMain.addLayout(self.horizontalLayoutCompare)
 
 
         self.retranslateUi(MainWindow)
@@ -305,51 +240,22 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"\u0427\u0430\u043c\u043a\u0438\u043d \u0410\u043d\u0442\u043e\u043d; 25\u0412\u041f3;", None))
-        self.titleControlLabel.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0430\u043d\u0435\u043b\u044c \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f", None))
-        self.labelArraySize.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0430\u0437\u043c\u0435\u0440\u043d\u043e\u0441\u0442\u044c \u043c\u0430\u0441\u0441\u0438\u0432\u0430", None))
-        self.labelArrayType.setText(QCoreApplication.translate("MainWindow", u"\u0422\u0438\u043f \u0441\u043e\u0440\u0442\u0438\u0440\u0443\u0435\u043c\u043e\u0433\u043e \u043c\u0430\u0441\u0441\u0438\u0432\u0430", None))
-        self.unsorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0435\u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u043c\u0430\u0441\u0441\u0438\u0432", None))
-        self.sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u0423\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u043c\u0430\u0441\u0441\u0438\u0432", None))
-        self.reverse_sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u0423\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0432 \u043e\u0431\u0440\u0430\u0442\u043d\u043e\u043c \u043f\u043e\u0440\u044f\u0434\u043a\u0435 \u043c\u0430\u0441\u0441\u0438\u0432", None))
-        self.particaly_sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u0427\u0430\u0441\u0442\u0438\u0447\u043d\u043e \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u043c\u0430\u0441\u0441\u0438\u0432", None))
-        self.labelPartialPercent.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u043e\u0446\u0435\u043d\u0442 \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u043e\u0441\u0442\u0438", None))
-        self.errorsGroupBox.setTitle(QCoreApplication.translate("MainWindow", u"\u041f\u043e\u043b\u0435 \u0434\u043b\u044f \u0432\u044b\u0432\u043e\u0434\u0430 \u043e\u0448\u0438\u0431\u043e\u043a", None))
-        self.errors_label.setText("")
-        self.compare_button.setText(QCoreApplication.translate("MainWindow", u"\u2191\u2193  \u0421\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c", None))
-        self.exit_button.setText(QCoreApplication.translate("MainWindow", u"\u0412\u044b\u0445\u043e\u0434", None))
-        self.resultsLabel.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b \u0440\u0430\u0431\u043e\u0442\u044b \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b", None))
+        self.labelArraySize.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0430\u0437\u043c\u0435\u0440 \u0441\u043f\u0438\u0441\u043a\u0430:", None))
+        self.sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u0423\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0441\u043f\u0438\u0441\u043e\u043a", None))
+        self.unsorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u041d\u0435 \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0441\u043f\u0438\u0441\u043e\u043a", None))
+        self.labelPartialPercent.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u043e\u0446\u0435\u043d\u0442:", None))
+        self.spinPartialPercent.setSuffix(QCoreApplication.translate("MainWindow", u"%", None))
+        self.particaly_sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u0427\u0430\u0441\u0442\u0438\u0447\u043d\u043e \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0441\u043f\u0438\u0441\u043e\u043a", None))
+        self.reverse_sorted_array_button.setText(QCoreApplication.translate("MainWindow", u"\u041e\u0431\u0440\u0430\u0442\u043d\u043e \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u043d\u044b\u0439 \u0441\u043f\u0438\u0441\u043e\u043a", None))
+        self.resultsLabel.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f", None))
         ___qtablewidgetitem = self.results_table.horizontalHeaderItem(0)
-        ___qtablewidgetitem.setText(QCoreApplication.translate("MainWindow", u"\u0422\u0438\u043f \u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u0438", None))
+        ___qtablewidgetitem.setText(QCoreApplication.translate("MainWindow", u"\u0410\u043b\u0433\u043e\u0440\u0438\u0442\u043c \u0441\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u043a\u0438", None))
         ___qtablewidgetitem1 = self.results_table.horizontalHeaderItem(1)
-        ___qtablewidgetitem1.setText(QCoreApplication.translate("MainWindow", u"10%", None))
+        ___qtablewidgetitem1.setText(QCoreApplication.translate("MainWindow", u"\u0422\u0438\u043f \u043f\u043e\u0441\u043b\u0435\u0434\u043e\u0432\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u0438", None))
         ___qtablewidgetitem2 = self.results_table.horizontalHeaderItem(2)
-        ___qtablewidgetitem2.setText(QCoreApplication.translate("MainWindow", u"20%", None))
+        ___qtablewidgetitem2.setText(QCoreApplication.translate("MainWindow", u"\u0420\u0430\u0437\u043c\u0435\u0440 \u0441\u043f\u0438\u0441\u043a\u0430", None))
         ___qtablewidgetitem3 = self.results_table.horizontalHeaderItem(3)
-        ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"30%", None))
-        ___qtablewidgetitem4 = self.results_table.horizontalHeaderItem(4)
-        ___qtablewidgetitem4.setText(QCoreApplication.translate("MainWindow", u"40%", None))
-        ___qtablewidgetitem5 = self.results_table.horizontalHeaderItem(5)
-        ___qtablewidgetitem5.setText(QCoreApplication.translate("MainWindow", u"50%", None))
-        ___qtablewidgetitem6 = self.results_table.horizontalHeaderItem(6)
-        ___qtablewidgetitem6.setText(QCoreApplication.translate("MainWindow", u"60%", None))
-        ___qtablewidgetitem7 = self.results_table.horizontalHeaderItem(7)
-        ___qtablewidgetitem7.setText(QCoreApplication.translate("MainWindow", u"70%", None))
-        ___qtablewidgetitem8 = self.results_table.horizontalHeaderItem(8)
-        ___qtablewidgetitem8.setText(QCoreApplication.translate("MainWindow", u"80%", None))
-        ___qtablewidgetitem9 = self.results_table.horizontalHeaderItem(9)
-        ___qtablewidgetitem9.setText(QCoreApplication.translate("MainWindow", u"90%", None))
-        ___qtablewidgetitem10 = self.results_table.horizontalHeaderItem(10)
-        ___qtablewidgetitem10.setText(QCoreApplication.translate("MainWindow", u"100%", None))
-
-        __sortingEnabled = self.results_table.isSortingEnabled()
-        self.results_table.setSortingEnabled(False)
-        ___qtablewidgetitem11 = self.results_table.item(0, 0)
-        ___qtablewidgetitem11.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u044f\u043c\u044b\u043c \u0432\u044b\u0431\u043e\u0440\u043e\u043c", None))
-        ___qtablewidgetitem12 = self.results_table.item(1, 0)
-        ___qtablewidgetitem12.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u044f\u043c\u044b\u043c \u0432\u044b\u0431\u043e\u0440\u043e\u043c (\u043c\u0438\u043d, \u043c\u0430\u043a\u0441)", None))
-        ___qtablewidgetitem13 = self.results_table.item(2, 0)
-        ___qtablewidgetitem13.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u044f\u043c\u044b\u043c \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435\u043c", None))
-        self.results_table.setSortingEnabled(__sortingEnabled)
-
+        ___qtablewidgetitem3.setText(QCoreApplication.translate("MainWindow", u"\u0412\u0440\u0435\u043c\u044f (\u0441\u0435\u043a.)", None))
+        self.compare_button.setText(QCoreApplication.translate("MainWindow", u"\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u044c \u0438 \u043f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442", None))
     # retranslateUi
 

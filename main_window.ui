@@ -15,477 +15,300 @@
   </property>
   <property name="styleSheet">
    <string notr="true">QWidget {
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 12px;
-    color: #000000;
+    background: #ffffff;
+    color: #202124;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
 }
-QWidget#leftPanel { background: #f0f0f0; }
-QWidget#rightPanel { background: #ffffff; }
-QGroupBox {
-    border: 1px solid #c8c8c8;
-    margin-top: 8px;
+QLabel { color: #3c4043; }
+QSpinBox {
+    background: #f8f9fa;
+    border: 1px solid #bdc1c6;
+    border-radius: 4px;
+    padding: 5px 7px;
+    min-width: 96px;
 }
-QGroupBox::title {
-    subcontrol-origin: margin;
-    left: 6px;
-    padding: 0 3px;
+QSpinBox:focus { border: 1px solid #1a73e8; }
+QSpinBox::up-button, QSpinBox::down-button {
+    background: #5f6368;
+    border-left: 1px solid #3c4043;
+    width: 20px;
+}
+QSpinBox::up-button {
+    border-bottom: 1px solid #ffffff;
+}
+QSpinBox::up-button:hover, QSpinBox::down-button:hover { background: #3c4043; }
+
+QPushButton {
+    background: #f1f3f4;
+    color: #202124;
+    border: 1px solid #bdc1c6;
+    border-radius: 4px;
+    padding: 7px 11px;
+}
+QPushButton:hover { background: #e8eaed; border-color: #9aa0a6; }
+QPushButton:checked {
+    background: #e8f0fe;
+    color: #1967d2;
+    border-color: #8ab4f8;
+    font-weight: 600;
 }
 QPushButton#compare_button {
-    background: #8a1fd6;
+    background: #1a73e8;
     color: #ffffff;
-    border: none;
+    border-color: #1a73e8;
     font-weight: 600;
-    padding: 12px 8px;
+    padding: 8px 16px;
 }
-QPushButton#compare_button:hover { background: #7516b8; }
-QPushButton#exit_button {
-    background: #f0f0f0;
-    border: 1px solid #adadad;
-    padding: 12px 8px;
-}
-QPushButton#exit_button:hover { background: #e3e3e3; }
+QPushButton#compare_button:hover { background: #1765cc; border-color: #1765cc; }
 QGraphicsView {
     background: #ffffff;
-    border: none;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
 }
 QTableWidget {
     background: #ffffff;
-    gridline-color: #d0d0d0;
-    border: 1px solid #d0d0d0;
+    border: 1px solid #d0d5dd;
+    border-radius: 3px;
+    alternate-background-color: #fafbfc;
+    color: #202124;
 }
 QHeaderView::section {
-    background: #ffffff;
-    border: 1px solid #d0d0d0;
-    padding: 3px 4px;
+    background: #f3f6fa;
+    color: #344054;
+    border: none;
+    border-bottom: 1px solid #d0d5dd;
+    padding: 8px 10px;
+    font-weight: 600;
+}
+QTableWidget::item {
+    padding: 6px 10px;
+    border-bottom: 1px solid #eaecf0;
 }</string>
   </property>
-  <layout class="QHBoxLayout" name="horizontalLayoutMain">
-   <property name="spacing">
-    <number>0</number>
-   </property>
-   <property name="leftMargin">
-    <number>0</number>
-   </property>
-   <property name="topMargin">
-    <number>0</number>
-   </property>
-   <property name="rightMargin">
-    <number>0</number>
-   </property>
-   <property name="bottomMargin">
-    <number>0</number>
-   </property>
+  <layout class="QVBoxLayout" name="verticalLayoutMain">
    <item>
-    <widget class="QWidget" name="leftPanel">
+    <layout class="QHBoxLayout" name="horizontalLayoutParams">
+     <item>
+      <widget class="QLabel" name="labelArraySize">
+       <property name="text">
+        <string>Размер списка:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="spinArraySize">
+       <property name="minimum">
+        <number>1</number>
+       </property>
+       <property name="maximum">
+        <number>2147483647</number>
+       </property>
+       <property name="value">
+        <number>1000</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacerParams">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QPushButton" name="sorted_array_button">
+       <property name="text">
+        <string>Упорядоченный список</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="unsorted_array_button">
+       <property name="text">
+        <string>Не упорядоченный список</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayoutPartialSort">
+       <item>
+        <layout class="QHBoxLayout" name="horizontalLayoutPartialPercent">
+         <item>
+          <widget class="QLabel" name="labelPartialPercent">
+           <property name="text">
+            <string>Процент:</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="spinPartialPercent">
+           <property name="minimum">
+            <number>0</number>
+           </property>
+           <property name="maximum">
+            <number>100</number>
+           </property>
+           <property name="suffix">
+            <string>%</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPushButton" name="particaly_sorted_array_button">
+         <property name="text">
+          <string>Частично упорядоченный список</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <attribute name="buttonGroup">
+          <string notr="true">selectionGroup</string>
+         </attribute>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QPushButton" name="reverse_sorted_array_button">
+       <property name="text">
+        <string>Обратно упорядоченный список</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <attribute name="buttonGroup">
+        <string notr="true">selectionGroup</string>
+       </attribute>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QGraphicsView" name="graph_view">
      <property name="minimumSize">
       <size>
-       <width>240</width>
+       <width>0</width>
+       <height>230</height>
+      </size>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="resultsLabel">
+     <property name="text">
+      <string>Результаты сравнения</string>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">font-size: 14px; font-weight: 600; color: #202124; margin-top: 4px;</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="results_table">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
        <height>0</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
-       <width>240</width>
-       <height>16777215</height>
+       <width>16777215</width>
+       <height>158</height>
       </size>
      </property>
-     <layout class="QVBoxLayout" name="verticalLayoutLeft">
-      <property name="spacing">
-       <number>6</number>
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+     <property name="selectionMode">
+      <enum>QAbstractItemView::NoSelection</enum>
+     </property>
+     <property name="alternatingRowColors">
+      <bool>true</bool>
+     </property>
+     <property name="showGrid">
+      <bool>false</bool>
+     </property>
+
+     <property name="columnCount">
+      <number>4</number>
+     </property>
+     <column>
+      <property name="text">
+       <string>Алгоритм сортировки</string>
       </property>
-      <item>
-       <widget class="QLabel" name="titleControlLabel">
-        <property name="text">
-         <string>Панель управления</string>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignCenter</set>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">font-size: 16px; font-weight: 600; padding: 4px 0 10px 0;</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QLabel" name="labelArraySize">
-        <property name="text">
-         <string>Размерность массива</string>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">font-weight: 600;</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayoutArraySize">
-        <item>
-         <widget class="QSpinBox" name="spinArraySize">
-          <property name="minimumSize">
-           <size>
-            <width>90</width>
-            <height>0</height>
-           </size>
-          </property>
-          <property name="minimum">
-           <number>1</number>
-          </property>
-          <property name="maximum">
-           <number>2147483647</number>
-          </property>
-          <property name="value">
-           <number>10000</number>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <spacer name="horizontalSpacerArraySize">
-          <property name="orientation">
-           <enum>Qt::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>40</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-       </layout>
-      </item>
-      <item>
-       <spacer name="verticalSpacer1">
-        <property name="orientation">
-         <enum>Qt::Vertical</enum>
-        </property>
-        <property name="sizeType">
-         <enum>QSizePolicy::Fixed</enum>
-        </property>
-        <property name="sizeHint" stdset="0">
-         <size>
-          <width>20</width>
-          <height>8</height>
-         </size>
-        </property>
-       </spacer>
-      </item>
-      <item>
-       <widget class="QLabel" name="labelArrayType">
-        <property name="text">
-         <string>Тип сортируемого массива</string>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">font-weight: 600;</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="unsorted_array_button">
-        <property name="text">
-         <string>Неупорядоченный массив</string>
-        </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
-        <attribute name="buttonGroup">
-         <string notr="true">selectionGroup</string>
-        </attribute>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="sorted_array_button">
-        <property name="text">
-         <string>Упорядоченный массив</string>
-        </property>
-        <attribute name="buttonGroup">
-         <string notr="true">selectionGroup</string>
-        </attribute>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="reverse_sorted_array_button">
-        <property name="text">
-         <string>Упорядоченный в обратном порядке массив</string>
-        </property>
-        <attribute name="buttonGroup">
-         <string notr="true">selectionGroup</string>
-        </attribute>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="particaly_sorted_array_button">
-        <property name="text">
-         <string>Частично упорядоченный массив</string>
-        </property>
-        <attribute name="buttonGroup">
-         <string notr="true">selectionGroup</string>
-        </attribute>
-       </widget>
-      </item>
-      <item>
-       <spacer name="verticalSpacer2">
-        <property name="orientation">
-         <enum>Qt::Vertical</enum>
-        </property>
-        <property name="sizeType">
-         <enum>QSizePolicy::Fixed</enum>
-        </property>
-        <property name="sizeHint" stdset="0">
-         <size>
-          <width>20</width>
-          <height>8</height>
-         </size>
-        </property>
-       </spacer>
-      </item>
-      <item>
-       <widget class="QLabel" name="labelPartialPercent">
-        <property name="text">
-         <string>Процент упорядоченности</string>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">font-weight: 600;</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayoutPercent">
-        <item>
-         <widget class="QSpinBox" name="spinPartialPercent">
-          <property name="minimumSize">
-           <size>
-            <width>50</width>
-            <height>0</height>
-           </size>
-          </property>
-          <property name="minimum">
-           <number>0</number>
-          </property>
-          <property name="maximum">
-           <number>100</number>
-          </property>
-          <property name="value">
-           <number>0</number>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <spacer name="horizontalSpacerPercent">
-          <property name="orientation">
-           <enum>Qt::Horizontal</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>40</width>
-            <height>20</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-       </layout>
-      </item>
-      <item>
-       <widget class="QGroupBox" name="errorsGroupBox">
-        <property name="title">
-         <string>Поле для вывода ошибок</string>
-        </property>
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayoutErrors">
-         <item>
-          <widget class="QLabel" name="errors_label">
-           <property name="text">
-            <string/>
-           </property>
-           <property name="alignment">
-            <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
-           </property>
-           <property name="wordWrap">
-            <bool>true</bool>
-           </property>
-           <property name="styleSheet">
-            <string notr="true">color: #c62828;</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayoutButtons">
-        <item>
-         <widget class="QPushButton" name="compare_button">
-          <property name="text">
-           <string>↑↓  Сортировать</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="exit_button">
-          <property name="text">
-           <string>Выход</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-     </layout>
+     </column>
+     <column>
+      <property name="text">
+       <string>Тип последовательности</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Размер списка</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Время (сек.)</string>
+      </property>
+     </column>
     </widget>
    </item>
    <item>
-    <widget class="QFrame" name="verticalSeparator">
-     <property name="frameShape">
-      <enum>QFrame::VLine</enum>
-     </property>
-     <property name="frameShadow">
-      <enum>QFrame::Plain</enum>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">color: #c8c8c8;</string>
-     </property>
-    </widget>
-   </item>
-   <item>
-    <widget class="QWidget" name="rightPanel">
-     <layout class="QVBoxLayout" name="verticalLayoutRight">
-      <property name="spacing">
-       <number>6</number>
-      </property>
-      <item>
-       <widget class="QLabel" name="resultsLabel">
-        <property name="text">
-         <string>Результаты работы программы</string>
-        </property>
-        <property name="alignment">
-         <set>Qt::AlignCenter</set>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">font-size: 16px; font-weight: 600; padding: 4px 0 4px 0;</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QGraphicsView" name="graph_view">
-        <property name="minimumSize">
-         <size>
-          <width>0</width>
-          <height>230</height>
-         </size>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QTableWidget" name="results_table">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>16777215</width>
-          <height>118</height>
-         </size>
-        </property>
-        <property name="editTriggers">
-         <set>QAbstractItemView::NoEditTriggers</set>
-        </property>
-        <property name="selectionMode">
-         <enum>QAbstractItemView::SingleSelection</enum>
-        </property>
-        <property name="showGrid">
-         <bool>true</bool>
-        </property>
-        <attribute name="horizontalHeaderDefaultSectionSize">
-         <number>60</number>
-        </attribute>
-        <attribute name="horizontalHeaderStretchLastSection">
-         <bool>false</bool>
-        </attribute>
-        <attribute name="verticalHeaderVisible">
-         <bool>false</bool>
-        </attribute>
-        <row/>
-        <row/>
-        <row/>
-        <column>
-         <property name="text">
-          <string>Тип сортировки</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>10%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>20%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>30%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>40%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>50%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>60%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>70%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>80%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>90%</string>
-         </property>
-        </column>
-        <column>
-         <property name="text">
-          <string>100%</string>
-         </property>
-        </column>
-        <item row="0" column="0">
-         <property name="text">
-          <string>Прямым выбором</string>
-         </property>
-        </item>
-        <item row="1" column="0">
-         <property name="text">
-          <string>Прямым выбором (мин, макс)</string>
-         </property>
-        </item>
-        <item row="2" column="0">
-         <property name="text">
-          <string>Прямым включением</string>
-         </property>
-        </item>
-       </widget>
-      </item>
-     </layout>
-    </widget>
+    <layout class="QHBoxLayout" name="horizontalLayoutCompare">
+     <item>
+      <widget class="QPushButton" name="compare_button">
+       <property name="text">
+        <string>Сравнить и показать результат</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacerCompare">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
    </item>
   </layout>
  </widget>

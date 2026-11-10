@@ -68,7 +68,7 @@ class MainWidget(QWidget):
             self.__partially_sorted_array = Link()
             self.__size = size
         if self.ui.spinPartialPercent.value() != self.__percent:
-            self.__percent = self.ui.spinPartialPercent.value()
+            self.__percent = self.ui.spinPartialPercent.value
             self.__partially_sorted_array = Link()
 
         arrays = {
@@ -82,16 +82,14 @@ class MainWidget(QWidget):
         if arrays[button_name][0].source is None:
             fun = arrays[button_name][1]
             if fun == create_partially_sorted_array:
-                arrays[button_name][0].source = self.__create_list_of_linked_lists(fun, size, self.__percent)
+                arrays[button_name][0].source = fun(size, self.__percent)
             else:
-                arrays[button_name][0].source = self.__create_list_of_linked_lists(fun, size)
-        arrays_to_sort = arrays[button_name][0].source
+                arrays[button_name][0].source = fun(size)
+        array_to_sort = arrays[button_name][0].source
         comparisons = []
         methods = [wirt_sort, knutt_sort, double_sort]
         for method in methods:
-            elapsed = []
-            for i in range(len(arrays_to_sort)):
-                elapsed.append({f'{(i + 1) * 10}%': method(arrays_to_sort[i].copy())})
+            elapsed = method(array_to_sort.copy())
             comparisons.append({
                 "algorithm": self.__names[method],
                 "sequence": self.__names[button_name],
@@ -176,11 +174,6 @@ class MainWidget(QWidget):
 
         view.setScene(scene)
 
-    def __create_list_of_linked_lists(self, function_to_create_one_linked_list, size, *params) -> list[LinkedList]:
-        results = []
-        for i in range(1,11):
-            results.append(function_to_create_one_linked_list(size //10 * i, *params))
-        return results
 
 class Link:
     def __init__(self, source : LinkedList | None = None):
