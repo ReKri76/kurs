@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'main_window.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.12.0
+## Created by: Qt User Interface Compiler version 6.11.2
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -25,52 +25,94 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(1013, 520)
+        MainWindow.resize(1120, 720)
         MainWindow.setStyleSheet(u"QWidget {\n"
 "    font-family: \"Segoe UI\", Arial, sans-serif;\n"
-"    font-size: 12px;\n"
-"    color: #000000;\n"
+"    font-size: 13px;\n"
+"    color: #1e293b;\n"
+"    background: #f8fafc;\n"
 "}\n"
-"QWidget#leftPanel { background: #f0f0f0; }\n"
-"QWidget#rightPanel { background: #ffffff; }\n"
+"QWidget#leftPanel {\n"
+"    background: #f1f5f9;\n"
+"    border-right: 1px solid #dbe3ee;\n"
+"}\n"
+"QWidget#rightPanel { background: #f8fafc; }\n"
+"QLabel { color: #475569; }\n"
+"QLabel#titleControlLabel, QLabel#resultsLabel { color: #0f172a; }\n"
 "QGroupBox {\n"
-"    border: 1px solid #c8c8c8;\n"
-"    margin-top: 8px;\n"
+"    background: #ffffff;\n"
+"    border: 1px solid #dbe3ee;\n"
+"    border-radius: 7px;\n"
+"    margin-top: 10px;\n"
+"    padding: 8px;\n"
 "}\n"
 "QGroupBox::title {\n"
 "    subcontrol-origin: margin;\n"
-"    left: 6px;\n"
-"    padding: 0 3px;\n"
+"    left: 10px;\n"
+"    padding: 0 5px;\n"
+"    color: #64748b;\n"
+"    font-weight: 600;\n"
 "}\n"
+"QRadioButton { padding: 5px 4px; spacing: 8px; }\n"
+"QRadioButton::indicator { width: 14px; height: 14px; }\n"
+"QRadioButton::indicator:unchecked { border: 1px solid #94a3b8; border-radius: 7px; background: #ffffff; }\n"
+"QRadioButton::indicator:checked { border: 4px solid #2563eb; border-radius: 7px; b"
+                        "ackground: #ffffff; }\n"
+"QSpinBox {\n"
+"    background: #ffffff;\n"
+"    border: 1px solid #cbd5e1;\n"
+"    border-radius: 6px;\n"
+"    padding: 6px 8px;\n"
+"    color: #0f172a;\n"
+"}\n"
+"QSpinBox:hover { border-color: #94a3b8; }\n"
+"QSpinBox:focus { border: 2px solid #2563eb; padding: 5px 7px; }\n"
 "QPushButton#compare_button {\n"
-"    background: #8a1fd6;\n"
+"    background: #2563eb;\n"
 "    color: #ffffff;\n"
 "    border: none;\n"
+"    border-radius: 6px;\n"
 "    font-weight: 600;\n"
-"    padding: 12px 8px;\n"
+"    padding: 11px 8px;\n"
 "}\n"
-"QPushButton#compare_button:hover { background: #7516b8; }\n"
+"QPushButton#compare_button:hover { background: #1d4ed8; }\n"
+"QPushButton#compare_button:pressed { background: #1e40af; }\n"
 "QPushButton#exit_button {\n"
-"    background: #f0f0f0;\n"
-"    border: 1px solid #adadad;\n"
-"    padding: 12px 8px;\n"
+"    background: #ffffff;\n"
+"    color: #475569;\n"
+"    border: 1px solid #cbd5e1;\n"
+"    border-radius: 6px;\n"
+"    padding: 11px 8px;\n"
 "}\n"
-"QPushButton#exit_button:hover { background: #e3e3e3; }\n"
+"QPushButton#exit_button:hover { background: #f1f5f9; border-color: #94a3b8; }\n"
 "QGraphicsView {\n"
 "    background: #ffffff;\n"
-"    border: none;\n"
+"    border: 1px solid #dbe3ee;\n"
+"    border-radius: 8px;\n"
 "}\n"
 "QTableWidget {\n"
-"    background: #ffffff;\n"
-"    gridline-color: #d0d0d0;\n"
-"    border: 1px solid #d0d0d0;\n"
+"   "
+                        " background: #ffffff;\n"
+"    alternate-background-color: #f8fafc;\n"
+"    gridline-color: #e2e8f0;\n"
+"    border: 1px solid #dbe3ee;\n"
+"    border-radius: 8px;\n"
+"    selection-background-color: #dbeafe;\n"
+"    selection-color: #1e3a8a;\n"
 "}\n"
-"QHea"
-                        "derView::section {\n"
-"    background: #ffffff;\n"
-"    border: 1px solid #d0d0d0;\n"
-"    padding: 3px 4px;\n"
-"}")
+"QTableWidget::item { padding: 8px; border-bottom: 1px solid #eef2f6; }\n"
+"QHeaderView::section {\n"
+"    background: #f1f5f9;\n"
+"    color: #475569;\n"
+"    border: none;\n"
+"    border-bottom: 1px solid #dbe3ee;\n"
+"    padding: 9px 8px;\n"
+"    font-weight: 600;\n"
+"}\n"
+"QScrollBar:vertical { background: transparent; width: 10px; margin: 4px; }\n"
+"QScrollBar::handle:vertical { background: #cbd5e1; border-radius: 5px; min-height: 24px; }\n"
+"QScrollBar::handle:vertical:hover { background: #94a3b8; }\n"
+"QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }")
         self.horizontalLayoutMain = QHBoxLayout(MainWindow)
         self.horizontalLayoutMain.setSpacing(0)
         self.horizontalLayoutMain.setObjectName(u"horizontalLayoutMain")
@@ -80,9 +122,9 @@ class Ui_MainWindow(object):
         self.leftPanel.setMinimumSize(QSize(240, 0))
         self.leftPanel.setMaximumSize(QSize(240, 16777215))
         self.verticalLayoutLeft = QVBoxLayout(self.leftPanel)
-        self.verticalLayoutLeft.setSpacing(6)
+        self.verticalLayoutLeft.setSpacing(9)
         self.verticalLayoutLeft.setObjectName(u"verticalLayoutLeft")
-        self.verticalLayoutLeft.setContentsMargins(0, 0, 0, 0)
+        self.verticalLayoutLeft.setContentsMargins(18, 20, 18, 18)
         self.titleControlLabel = QLabel(self.leftPanel)
         self.titleControlLabel.setObjectName(u"titleControlLabel")
         self.titleControlLabel.setAlignment(Qt.AlignCenter)
@@ -101,9 +143,9 @@ class Ui_MainWindow(object):
         self.spinArraySize = QSpinBox(self.leftPanel)
         self.spinArraySize.setObjectName(u"spinArraySize")
         self.spinArraySize.setMinimumSize(QSize(90, 0))
-        self.spinArraySize.setMinimum(1)
+        self.spinArraySize.setMinimum(10)
         self.spinArraySize.setMaximum(2147483647)
-        self.spinArraySize.setValue(10000)
+        self.spinArraySize.setValue(100)
 
         self.horizontalLayoutArraySize.addWidget(self.spinArraySize)
 
@@ -229,9 +271,9 @@ class Ui_MainWindow(object):
         self.rightPanel = QWidget(MainWindow)
         self.rightPanel.setObjectName(u"rightPanel")
         self.verticalLayoutRight = QVBoxLayout(self.rightPanel)
-        self.verticalLayoutRight.setSpacing(6)
+        self.verticalLayoutRight.setSpacing(12)
         self.verticalLayoutRight.setObjectName(u"verticalLayoutRight")
-        self.verticalLayoutRight.setContentsMargins(0, 0, 0, 0)
+        self.verticalLayoutRight.setContentsMargins(20, 18, 20, 18)
         self.resultsLabel = QLabel(self.rightPanel)
         self.resultsLabel.setObjectName(u"resultsLabel")
         self.resultsLabel.setAlignment(Qt.AlignCenter)
@@ -241,7 +283,7 @@ class Ui_MainWindow(object):
 
         self.graph_view = QGraphicsView(self.rightPanel)
         self.graph_view.setObjectName(u"graph_view")
-        self.graph_view.setMinimumSize(QSize(0, 230))
+        self.graph_view.setMinimumSize(QSize(0, 290))
 
         self.verticalLayoutRight.addWidget(self.graph_view)
 
@@ -284,7 +326,7 @@ class Ui_MainWindow(object):
         sizePolicy1.setVerticalStretch(0)
         sizePolicy1.setHeightForWidth(self.results_table.sizePolicy().hasHeightForWidth())
         self.results_table.setSizePolicy(sizePolicy1)
-        self.results_table.setMaximumSize(QSize(16777215, 118))
+        self.results_table.setMaximumSize(QSize(16777215, 260))
         self.results_table.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.results_table.setSelectionMode(QAbstractItemView.SingleSelection)
         self.results_table.setShowGrid(True)
@@ -344,12 +386,11 @@ class Ui_MainWindow(object):
         __sortingEnabled = self.results_table.isSortingEnabled()
         self.results_table.setSortingEnabled(False)
         ___qtablewidgetitem11 = self.results_table.item(0, 0)
-        ___qtablewidgetitem11.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u044f\u043c\u044b\u043c \u0432\u044b\u0431\u043e\u0440\u043e\u043c", None))
+        ___qtablewidgetitem11.setText(QCoreApplication.translate("MainWindow", u"\u0428\u0430\u0433 \u0412\u0438\u0440\u0442\u0430", None))
         ___qtablewidgetitem12 = self.results_table.item(1, 0)
-        ___qtablewidgetitem12.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u044f\u043c\u044b\u043c \u0432\u044b\u0431\u043e\u0440\u043e\u043c (\u043c\u0438\u043d, \u043c\u0430\u043a\u0441)", None))
+        ___qtablewidgetitem12.setText(QCoreApplication.translate("MainWindow", u"\u0428\u0430\u0433 \u041a\u043d\u0443\u0442\u0442\u0430", None))
         ___qtablewidgetitem13 = self.results_table.item(2, 0)
-        ___qtablewidgetitem13.setText(QCoreApplication.translate("MainWindow", u"\u041f\u0440\u044f\u043c\u044b\u043c \u0432\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435\u043c", None))
+        ___qtablewidgetitem13.setText(QCoreApplication.translate("MainWindow", u"\u0414\u0435\u043b\u0435\u043d\u0438\u0435 \u043f\u043e\u043f\u043e\u043b\u0430\u043c", None))
         self.results_table.setSortingEnabled(__sortingEnabled)
 
     # retranslateUi
-

@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QHeaderView, QTableWidgetItem, QWidget
+from PySide6.QtWidgets import QHeaderView, QLabel, QTableWidgetItem, QWidget
 from ui_window import Ui_MainWindow
 from PySide6.QtWidgets import QGraphicsScene
 from PySide6.QtGui import QBrush, QColor, QPen
@@ -56,8 +56,11 @@ class MainWidget(QWidget):
         self.ui.spinPartialPercent.setVisible(is_partially_sorted)
 
     def compare(self):
+        self.__clear_errors()
+
         chosen_button = self.ui.selectionGroup.checkedButton()
         if chosen_button is None:
+            self.__write_error_message("Выберите тип последовательности перед сравнением.")
             return
 
         size = self.ui.spinArraySize.value()
@@ -79,19 +82,37 @@ class MainWidget(QWidget):
         }
 
         button_name = chosen_button.objectName()
+        if button_name not in arrays:
+            self.__write_error_message(f"Неизвестный тип последовательности: {button_name}.")
+            return
+
         if arrays[button_name][0].source is None:
             fun = arrays[button_name][1]
-            if fun == create_partially_sorted_array:
-                arrays[button_name][0].source = self.__create_list_of_linked_lists(fun, size, self.__percent)
-            else:
-                arrays[button_name][0].source = self.__create_list_of_linked_lists(fun, size)
+            try:
+                if fun == create_partially_sorted_array:
+                    arrays[button_name][0].source = self.__create_list_of_linked_lists(fun, size, self.__percent)
+                else:
+                    arrays[button_name][0].source = self.__create_list_of_linked_lists(fun, size)
+            except MemoryError:
+                self.__write_error_message("Недостаточно памяти для создания последовательности. Уменьшите размер массива.")
+                return
+            except Exception as e:
+                self.__write_error_message(f"Не удалось создать последовательность: {e}")
+                return
         arrays_to_sort = arrays[button_name][0].source
         comparisons = []
         methods = [wirt_sort, knutt_sort, double_sort]
         for method in methods:
             elapsed = []
-            for i in range(len(arrays_to_sort)):
-                elapsed.append({f'{(i + 1) * 10}%': method(arrays_to_sort[i].copy())})
+            try:
+                for i in range(len(arrays_to_sort)):
+                    elapsed.append({f'{(i + 1) * 10}%': method(arrays_to_sort[i].copy())})
+            except MemoryError:
+                self.__write_error_message(f"Недостаточно памяти при выполнении: {self.__names[method]}.")
+                return
+            except Exception as e:
+                self.__write_error_message(f"Ошибка при выполнении «{self.__names[method]}»: {e}")
+                return
             comparisons.append({
                 "algorithm": self.__names[method],
                 "sequence": self.__names[button_name],
@@ -104,16 +125,15 @@ class MainWidget(QWidget):
 
     def _update_results_table(self):
         table = self.ui.results_table
+        table.clearContents()
         table.setRowCount(len(self.__comparisons))
+        table.setColumnCount(11)
         for row, result in enumerate(self.__comparisons):
-            values = (
-                result["algorithm"],
-                result["sequence"],
-                str(result["size"]),
-                f"{result['elapsed']:.6g}",
-            )
-            for column, value in enumerate(values):
-                table.setItem(row, column, QTableWidgetItem(value))
+            table.setItem(row, 0, QTableWidgetItem(result["algorithm"]))
+            for column, measurement in enumerate(result["elapsed"], start=1):
+                elapsed = next(iter(measurement.values()))
+                table.setItem(row, column, QTableWidgetItem(f"{elapsed:.6g}"))
+        table.resizeRowsToContents()
 
     def eventFilter(self, watched, event):
         if watched is self.ui.graph_view.viewport()and event.type() == QEvent.Type.Resize and self.__comparisons is not None:
@@ -122,6 +142,7 @@ class MainWidget(QWidget):
 
     def _draw_graph(self):
         if self.__comparisons is None:
+            self.__write_error_message("Нет данных для построения графика. Сначала выполните сравнение.")
             return
 
         comparisons = self.__comparisons
@@ -133,46 +154,64 @@ class MainWidget(QWidget):
         scene.setSceneRect(0, 0, width, height)
         scene.setBackgroundBrush(QBrush(QColor("#ffffff")))
 
-        title = scene.addText("Время сортировки в секундах")
+        title = scene.addText("Зависимость времени сортировки от размера массива")
         title.setDefaultTextColor(QColor("#253247"))
         title.setPos(16, 8)
 
-        left_margin = min(max(width * 0.34, 150), width * 0.55)
-        right_margin = 72
-        top_margin = 42
-        bottom_margin = 28
+        left_margin = 64
+        right_margin = 24
+        top_margin = 40
+        bottom_margin = 46
         plot_left = left_margin
-        plot_width = max(width - plot_left - right_margin, 1)
+        plot_top = top_margin
+        plot_width = max(width - left_margin - right_margin, 1)
         plot_height = max(height - top_margin - bottom_margin, 1)
-        max_time = max((result["elapsed"] for result in comparisons), default=0)
+        max_time = max(
+            (next(iter(measurement.values())) for result in comparisons for measurement in result["elapsed"]),
+            default=0,
+        )
         max_time = max(max_time, 1e-12)
-        row_height = plot_height / max(len(comparisons), 1)
-        for tick in range(5):
-            x = plot_left + plot_width * tick / 4
-            scene.addLine(x, top_margin, x, top_margin + plot_height, QPen(QColor("#e5eaf0")))
-            tick_label = scene.addText(f"{max_time * tick / 4:.3g}")
-            tick_label.setDefaultTextColor(QColor("#64748b"))
-            tick_label.setPos(x - tick_label.boundingRect().width() / 2, top_margin + plot_height + 4)
+        grid_pen = QPen(QColor("#e5eaf0"))
+        axis_pen = QPen(QColor("#64748b"), 1.5)
 
+        scene.addLine(plot_left, plot_top, plot_left, plot_top + plot_height, axis_pen)
+        scene.addLine(plot_left, plot_top + plot_height, plot_left + plot_width, plot_top + plot_height, axis_pen)
+        for tick in range(11):
+            x = plot_left + plot_width * tick / 10
+            scene.addLine(x, plot_top, x, plot_top + plot_height, grid_pen)
+            label = scene.addText(f"{tick * 10}%")
+            label.setDefaultTextColor(QColor("#64748b"))
+            label.setPos(x - label.boundingRect().width() / 2, plot_top + plot_height + 5)
+        for tick in range(6):
+            y = plot_top + plot_height * (1 - tick / 5)
+            scene.addLine(plot_left, y, plot_left + plot_width, y, grid_pen)
+            label = scene.addText(f"{max_time * tick / 5:.3g}")
+            label.setDefaultTextColor(QColor("#64748b"))
+            label.setPos(plot_left - label.boundingRect().width() - 6, y - label.boundingRect().height() / 2)
+
+        colors = (QColor("#1a73e8"), QColor("#d93025"), QColor("#188038"))
         for index, result in enumerate(comparisons):
-            label = result["algorithm"]
-            elapsed = result["elapsed"]
-            y = top_margin + index * row_height
-            category_label = scene.addText(label)
-            category_label.setDefaultTextColor(QColor("#334155"))
-            category_label.setPos(12, y + max((row_height - category_label.boundingRect().height()) / 2, 0))
+            color = colors[index % len(colors)]
+            pen = QPen(color, 2.5)
+            previous_x = previous_y = None
+            for point_index, measurement in enumerate(result["elapsed"], start=1):
+                elapsed = next(iter(measurement.values()))
+                x = plot_left + plot_width * point_index / 10
+                y = plot_top + plot_height * (1 - elapsed / max_time)
+                if previous_x is not None:
+                    scene.addLine(previous_x, previous_y, x, y, pen)
+                scene.addEllipse(x - 3, y - 3, 6, 6, pen, QBrush(color))
+                previous_x, previous_y = x, y
+            legend = scene.addText(result["algorithm"])
+            legend.setDefaultTextColor(color)
+            legend.setPos(plot_left + 8, plot_top + 5 + index * 18)
 
-            bar_height = min(24, row_height * 0.58)
-            bar_width = max(elapsed / max_time * plot_width, 1)
-            bar_y = y + (row_height - bar_height) / 2
-            bar = scene.addRect(plot_left, bar_y, bar_width, bar_height)
-            bar.setPen(QPen(QColor("#2563eb")))
-            bar.setBrush(QBrush(QColor("#3b82f6")))
-
-            time_label = scene.addText(f"{elapsed:.3g}")
-            time_label.setDefaultTextColor(QColor("#253247"))
-            time_label.setPos(min(plot_left + bar_width + 6, width - right_margin + 4),
-                              bar_y + (bar_height - time_label.boundingRect().height()) / 2)
+        x_label = scene.addText("Размер массива, % от заданного")
+        x_label.setDefaultTextColor(QColor("#334155"))
+        x_label.setPos(plot_left + (plot_width - x_label.boundingRect().width()) / 2, height - 20)
+        y_label = scene.addText("Время, сек.")
+        y_label.setDefaultTextColor(QColor("#334155"))
+        y_label.setPos(6, plot_top - 3)
 
         view.setScene(scene)
 
@@ -181,6 +220,20 @@ class MainWidget(QWidget):
         for i in range(1,11):
             results.append(function_to_create_one_linked_list(size //10 * i, *params))
         return results
+
+    def __clear_errors(self):
+        layout = self.ui.errorsGroupBox.layout()
+        for i in reversed(range(layout.count())):
+            widget = layout.itemAt(i).widget()
+            if widget is not None and widget is not self.ui.errors_label:
+                layout.takeAt(i)
+                widget.deleteLater()
+
+    def __write_error_message(self, message: str):
+        error_label = QLabel(message)
+        error_label.setStyleSheet("color: red;")
+        error_label.setWordWrap(True)
+        self.ui.errorsGroupBox.layout().addWidget(error_label)
 
 class Link:
     def __init__(self, source : LinkedList | None = None):
