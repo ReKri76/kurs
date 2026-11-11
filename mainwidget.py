@@ -46,6 +46,7 @@ class MainWidget(QWidget):
             "particaly_sorted_array_button": "Частично отсортированная последовательность",
             "reverse_sorted_array_button": "Обратно отсортированная последовательность",
         }
+        self.showMaximized()
 
     def _set_percent(self, percent):
         self.__percent = percent
@@ -64,6 +65,9 @@ class MainWidget(QWidget):
             return
 
         size = self.ui.spinArraySize.value()
+        if size <10 :
+            self.__write_error_message("Размер списка должен быть минимум 10")
+            return
         if size != self.__size:
             self.__sorted_array = Link()
             self.__reversed_array = Link()
@@ -222,18 +226,12 @@ class MainWidget(QWidget):
         return results
 
     def __clear_errors(self):
-        layout = self.ui.errorsGroupBox.layout()
-        for i in reversed(range(layout.count())):
-            widget = layout.itemAt(i).widget()
-            if widget is not None and widget is not self.ui.errors_label:
-                layout.takeAt(i)
-                widget.deleteLater()
+        self.ui.errors_label.clear()
 
     def __write_error_message(self, message: str):
-        error_label = QLabel(message)
-        error_label.setStyleSheet("color: red;")
-        error_label.setWordWrap(True)
-        self.ui.errorsGroupBox.layout().addWidget(error_label)
+        self.ui.errors_label.setText(message)
+        self.ui.errors_label.setStyleSheet("color: red;")
+        self.ui.errors_label.setWordWrap(True)
 
 class Link:
     def __init__(self, source : LinkedList | None = None):

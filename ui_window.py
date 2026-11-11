@@ -3,7 +3,7 @@
 ################################################################################
 ## Form generated from reading UI file 'main_window.ui'
 ##
-## Created by: Qt User Interface Compiler version 6.11.2
+## Created by: Qt User Interface Compiler version 6.12.0
 ##
 ## WARNING! All changes made in this file will be lost when recompiling UI file!
 ################################################################################
@@ -143,9 +143,9 @@ class Ui_MainWindow(object):
         self.spinArraySize = QSpinBox(self.leftPanel)
         self.spinArraySize.setObjectName(u"spinArraySize")
         self.spinArraySize.setMinimumSize(QSize(90, 0))
-        self.spinArraySize.setMinimum(10)
+        self.spinArraySize.setMinimum(-2147483647)
         self.spinArraySize.setMaximum(2147483647)
-        self.spinArraySize.setValue(100)
+        self.spinArraySize.setValue(1000)
 
         self.horizontalLayoutArraySize.addWidget(self.spinArraySize)
 
@@ -172,7 +172,7 @@ class Ui_MainWindow(object):
         self.selectionGroup.setExclusive(True)
         self.selectionGroup.addButton(self.unsorted_array_button)
         self.unsorted_array_button.setObjectName(u"unsorted_array_button")
-        self.unsorted_array_button.setChecked(True)
+        self.unsorted_array_button.setChecked(False)
 
         self.verticalLayoutLeft.addWidget(self.unsorted_array_button)
 
@@ -394,3 +394,4 @@ class Ui_MainWindow(object):
         self.results_table.setSortingEnabled(__sortingEnabled)
 
     # retranslateUi
+
