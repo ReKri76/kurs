@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QHeaderView, QLabel, QTableWidgetItem, QWidget
+from PySide6.QtWidgets import QHeaderView, QTableWidgetItem, QWidget
 from ui_window import Ui_MainWindow
 from PySide6.QtWidgets import QGraphicsScene
 from PySide6.QtGui import QBrush, QColor, QPen
@@ -47,6 +47,7 @@ class MainWidget(QWidget):
             "reverse_sorted_array_button": "Обратно отсортированная последовательность",
         }
         self.showMaximized()
+        self.ui.exit_button.clicked.connect(self.close)
 
     def _set_percent(self, percent):
         self.__percent = percent

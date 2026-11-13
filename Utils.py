@@ -90,7 +90,6 @@ def wirt_sort(arr: LinkedList) -> float:
     time_end_sort = time.perf_counter()
     return time_end_sort - time_start_sort
 
-
 def double_sort(arr: LinkedList) -> float:
     time_start_sort = time.perf_counter()
 

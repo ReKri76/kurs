@@ -162,7 +162,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }</str
       <item>
        <widget class="QLabel" name="labelArraySize">
         <property name="text">
-         <string>Размерность массива</string>
+         <string>Размерность списка</string>
         </property>
         <property name="styleSheet">
          <string notr="true">font-weight: 600;</string>
@@ -224,7 +224,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }</str
       <item>
        <widget class="QLabel" name="labelArrayType">
         <property name="text">
-         <string>Тип сортируемого массива</string>
+         <string>Тип сортируемого списка</string>
         </property>
         <property name="styleSheet">
          <string notr="true">font-weight: 600;</string>
@@ -234,7 +234,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }</str
       <item>
        <widget class="QRadioButton" name="unsorted_array_button">
         <property name="text">
-         <string>Неупорядоченный массив</string>
+         <string>Неупорядоченный список</string>
         </property>
         <property name="checked">
          <bool>false</bool>
@@ -247,7 +247,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }</str
       <item>
        <widget class="QRadioButton" name="sorted_array_button">
         <property name="text">
-         <string>Упорядоченный массив</string>
+         <string>Упорядоченный список</string>
         </property>
         <attribute name="buttonGroup">
          <string notr="true">selectionGroup</string>
@@ -257,7 +257,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }</str
       <item>
        <widget class="QRadioButton" name="reverse_sorted_array_button">
         <property name="text">
-         <string>Упорядоченный в обратном порядке массив</string>
+         <string>Упорядоченный в обратном порядке список</string>
         </property>
         <attribute name="buttonGroup">
          <string notr="true">selectionGroup</string>
@@ -267,7 +267,7 @@ QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }</str
       <item>
        <widget class="QRadioButton" name="particaly_sorted_array_button">
         <property name="text">
-         <string>Частично упорядоченный массив</string>
+         <string>Частично упорядоченный список</string>
         </property>
         <attribute name="buttonGroup">
          <string notr="true">selectionGroup</string>
